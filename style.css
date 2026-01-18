@@ -16,3 +16,29 @@ svg {
 g {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
+.chart-section {
+    display: flex;
+    justify-content: space-around;
+}
+.chart-changer-buttons {
+    display: flex;
+    flex-direction: column;
+    order: 2;
+    align-self: center;
+}
+button {
+    width: fit-content;
+}
+@media  (max-width: 800px) {
+.chart-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    }
+.chart-changer-buttons {
+    display: flex;
+    order: 2;
+    align-self: center;
+    flex-direction: row;
+}
+}
