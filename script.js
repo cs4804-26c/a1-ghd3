@@ -1,10 +1,11 @@
+
 document.addEventListener("DOMContentLoaded", function() {
     var margin = {top: 20, right: 20, bottom: 60, left:60},
         width = 500 - margin.left - margin.right,
         height = 500 - margin.top - margin.bottom;
 
-    var svg = d3.select("body")
-        .insert("svg")
+    var svg = d3.select("div")
+        .append("svg")
         .attr("height", height + margin.top + margin.bottom) // height witout margin
         .attr("width", width + margin.left + margin.right) // height witout margin
         .attr("transform", "translate(100,0)");
@@ -20,14 +21,15 @@ document.addEventListener("DOMContentLoaded", function() {
         {day:7, temperature:14}
     ];
     //drawing x scale
-    var xscale = d3.scaleLinear()
-        .domain(d3.extent(data, d=>d.day))
-        .range([0,width]);
+    var x = d3.scaleBand() //mapping days to bands of width
+        .domain(d3.map(data, d=>d.day))
+        .range([0,width])
+        .padding(0.2);
 
     // drawing y scale
-    var yscale = d3.scaleLinear()
-        .domain(d3.extent(data, d=>d.temperature))
-        .range([height,0])
+    var y = d3.scaleLinear()
+        .domain([d3.min(data, d=>d.temperature),d3.max(data, d=>d.temperature)])
+        .range([height,0])        
 
     var chart = svg.append('g')
         .attr('width', width)
@@ -35,12 +37,22 @@ document.addEventListener("DOMContentLoaded", function() {
         .attr('transform', 'translate('+ margin.left + ',' + margin.top +')')
     //drawing x-axis
     chart.append('g')
-    .call(d3.axisBottom(xscale).tickValues(d3.range(0,8,1)))  
+    .call(d3.axisBottom(x).tickValues(d3.range(0,data.length,1)))  
     .attr("transform", 'translate(0,' + height + ')')  
     //drawing y-axis
     chart.append('g')
-    .call(d3.axisLeft(yscale))
+    .call(d3.axisLeft(y))
     
+    //Bars for Chart
+    chart.selectAll("rect")
+        .data(data)
+        .enter()
+        .append("rect")
+        .attr("width", x.bandwidth)
+        .attr("height", d => height - y(d.temperature))
+        .attr("x", d => x(d.day))
+        .attr("y", d=> y(d.temperature))
+        .attr("fill", "pink")
     //drawing x-label
     svg.append("text")
         .text("day")
