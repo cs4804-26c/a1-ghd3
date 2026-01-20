@@ -1,87 +1,66 @@
 Assignment 1 - Hello World: GitHub and d3  
 ===
 
-This is a starting project to make sure you can write and host a webpage that generates graphics using d3. 
+### Description
 
-The primary goal is to be able to generate graphics primitives (circles, rectangles, lines, polygons) at different locations on the screen with different colors. 
+![Sundial](https://sundials.org/images/NASS_Articles/HorizontalDial_Vassar.jpg)
 
-The secondary goals are to 1) introduce you to coding on GitHub, including creating a gh-pages branch to host your visualizations, and 2) teach you how to host your web-based visualizations on a web-server, which opens up a world of possibilities.
+In this project, I created a sundial visualization using d3.js. The sundial displays the current time based on the position of the sun, with hour lines and a gnomon casting a shadow. The visualization is interactive (in that you can select your location and configure aspects of the sundial) and updates in real-time to reflect the changing position of the sun throughout the day.
 
-You may write everything from scratch, or start with demo programs from books or the web. 
-If you do start with code that you found on any project, you **must identify** the source of the code in your README and, most importantly, make non-trivial changes to the code to make it your own so you really learn what you're doing.
-For AI-generated code, please see the policy in the syllabus.
+![Sundial Screenshot](./screenshot.png)
 
-For example, you could download one of the d3.js examples, read it through so you understand what it's doing, and then change the appearance of the graphical output to use different color schemes, different primitive shapes, different layouts of the primitives, and so on.
+Minimum requirements met:
+- The sundial includes multiple circles (the main face and compass rose)
+- Rectangles are used for the compass rose
+- Lines are used for the hour lines, and one version of the gnomon and shadow
+- Polygons are used for the gnomon and shadow in another version
+- Paths are used for the gnomon and shadow in another version
 
-Resources
----
+- Gold is the primary color used, but there are different opacities of black for various elements to build an aesthetic contrast. This usage was approved by Prof. Lane on Slack.
 
-If you need a JavaScript/HTML/CSS refresher, see [JavaScript Codeacademy](https://www.codecademy.com/en/tracks/javascript) or find one of your choosing on the web.
+This is what the settings panel looks like:
 
-If you need a Git/GitHub refreseher, some possible resources include [Getting Started with GitHub](https://help.github.com/categories/bootcamp/), the [GitHub Guides](https://guides.github.com/) (especially the ones on Hello World, and Understanding the GitHub Flow, and Forking Projects), and [CodeSchool's Try Git Course](https://www.codeschool.com/courses/try-git).
+![Settings Panel](./settings-screenshot.png)
 
-Requirements
----
+### Live Link
 
-1. Your project should contain at least four kinds of graphics primitives (circles, rectangles, lines, polygons) in different colors. 
-2. Your document should identify the sources of the code if you start with code that you found. 
-3. Your code should be forked from the GitHub repo and linked using GitHub pages. See the "GitHub Details" section below for detailed instructions on how to do this.
+You can view the live sundial visualization at the following URL:
 
-GitHub Details
----
+https://weavergoldman.com/a1-ghd3/
 
-- Fork the GitHub Repository for Assignment 1. You now have a copy associated with your username.
-- Make changes to index.html to fulfill the project requirements. 
-- Make sure your "main" branch matches your "gh-pages" branch. See the GitHub Guides referenced above if you need help on making branches match. Spend some time learning this if you're new!
-- Edit the README.md with a link to your gh-pages site "http://YourUsernameGoesHere.github.io/01-ghd3/index.html".
+It is automatically deployed to GitHub pages on each commit to the main branch, via GitHub Actions.
 
-Submission Details
----
-- To submit, make a [Pull Request](https://help.github.com/articles/using-pull-requests/) on the original repository.
-- Note: name your pull request using the following scheme: 
-```
-a1-your Gh username-your first name-your lastname
+### Technical Achievements
 
-```
+For the technical achievements, I implemented the following features:
 
-Vis Details
----
+- Real-time updating of the sundial based on the current time and date.
+  - This involved calling an update function based on different sundial equations inside of the requestAnimationFrame loop.
+- Calculation of the sun's position based on the user's latitude and longitude.
+  - This involves getting permissions to access the user's location via the browser's Geolocation API.
+- Interactive settings panel that allows users to customize the sundial's appearance and functionality, including:
+  - Toggling the visibility of hour lines, gnomon, and shadow.
+  - Choosing between different representations of the gnomon and shadow (line, polygon, path).
+  - Showing an hiding the compass rose.
+  - Setting custom time or location.
+- Responsive design to ensure the sundial displays correctly on various screen sizes.
+- Used GitHub Actions to automate deployment to GitHub Pages on each commit to the main branch.
 
-For this project you should use d3.js. Later projects will use other tools (e.g. Python libraries), but d3 is the industry standard for now.
-You can learn from examples on the [d3.js](http://d3js.org) site or start from scratch.
+### Design Achievements
 
-See the [Using d3js](https://github.com/mbostock/d3/wiki#using) documentation for how to run your own local server.
+For the design achievements, I focused on creating an aesthetically pleasing and user-friendly sundial visualization:
 
-Creative solutions are welcome! In the past I've seen recreations of paintings, interactives, and more.
+- Used a gold and black color scheme to evoke the traditional look of sundials while ensuring good contrast for visibility.
+- Used Roman numerals and a serif font for the hour markers to enhance the classic sundial appearance.
+- Designed a clean and intuitive settings panel that allows users to easily customize the sundial without cluttering the main visualization.
+- Carefully utilized different shades of black with varying opacities to create depth and visual interest without overwhelming the primary gold color.
+- Referenced historical sundial designs to inform the layout and style of the visualization, ensuring it felt authentic while still being modern and interactive.
+- Added a gnomon with the appearance of depth, which most online alternatives seem to lack.
 
-Please go beyond the minimum requirements of this project-- we've made it SUPER basic so you can explore, or fill in any gaps in your understanding of web coding.
-Experiment with other aspects of the [d3 API](https://github.com/mbostock/d3/wiki/API-Reference) and [d3 Tutorials](https://github.com/mbostock/d3/wiki/Tutorials). 
-Try making the elements interactive, for example, or animate them.
+### Sundial Research
 
-Grading
----
+I used the following sources to research sundials, their mathematics, and existing online implementations:
 
-Grades are on a 120 point scale. 
-96 points will be graded for functionality: the program does what the assignment requests with an informative README. 
-
-We will use Google Chrome to view submissions. 
-Be sure to test your code there.
-
-Below are some, but not necessarily all, of the key points we will consider during grading:
-
-- Circles and Rectangles  
-- Lines  
-- Paths  
-- Different colors  
-- README Quality
-    - A description of what you have created. 1-2 screenshots are recommended for the README.  
-    - A working link to the hosted files (usually the gh-pages 'live' url)  
-    - Section for Technical and Design Achievements
-
-Technical Achievement Desription -- 12  
-Design Achievement Description -- 12
-
-Remember, it is up to *you* to define what constitutes a technical and design achievements.
-Be ambitious as these are designed to allow you to shape your learning.
-These are the only way to move from B to A territory.
-
+- https://sundials.org/index.php/teachers-corner/sundial-mathematics
+- https://files.eric.ed.gov/fulltext/EJ802706.pdf
+- https://sun.cenoss.com/sundial/sundial01-e.html
