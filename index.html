@@ -29,14 +29,18 @@
         .attr("y", height - height / 5 - 180)
         .attr("width", 180)
         .attr("height", 180)
-        .style("fill", "brown");
+        .style("fill", "brown")
+        .attr("stroke", "maroon")
+        .attr("stroke-width", 2);
 
     // Add Circles
     svg.append("circle")
         .attr("cx", width - 175)
         .attr("cy", 125)
         .attr("r", 60)
-        .style("fill", "yellow");
+        .style("fill", "yellow")
+        .attr("stroke", "gold")
+        .attr("stroke-width", 3);
 
     // Add Lines
     // Add Polygons
@@ -45,7 +49,38 @@
         .attr("transform", "translate(740, 296)")
         .attr("width", 180)
         .attr("height", 100)
-    .attr("points", [0, 100, 90, 0, 180, 100])
-    .style("fill", "lightslategray");
+        .attr("points", [0, 100, 90, 0, 180, 100])
+        .style("fill", "lightslategray")
+        .attr("stroke", "darkslategray")
+        .attr("stroke-width", 2);
+
+    const cloudPoints = [
+        [200, 250],
+        [600, 250],
+        [620, 200],
+        [540, 130],
+        [510, 130],
+        [475, 100],
+        [420, 95],
+        [385, 125],
+        [310, 75],
+        [255, 65],
+        [190, 105],
+        [150, 150],
+        [155, 230],
+        [200, 250]
+    ]
+
+    const cloudMaker = d3.line()
+        .x(d => d[0])
+        .y(d => d[1])
+        .curve(d3.curveCatmullRom)
+
+    svg.append("path")
+        .datum(cloudPoints)
+        .attr("d", cloudMaker)
+        .style("fill", "ghostwhite")
+        .attr("stroke", "black")
+        .attr("stroke-width", 3)
 
 </script>
