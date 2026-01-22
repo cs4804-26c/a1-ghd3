@@ -1,13 +1,112 @@
 <!DOCTYPE html>
+<html>
 <div id="container"></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+
+<body>
 <script type="module">
 
-<script>
+  // Source website for the colors used https://coolors.co/gradient-maker/
   console.log(d3); // test if d3 is loaded
+  
   // Add an SVG
+  const width = 800;
+  const height = 600;
+
+  const svg = d3.select("#container")
+    .append("svg")
+    .attr("width", width)
+    .attr("height", height);
+
   // Add Rectangles
+  svg.append("rect")
+    .attr("x", 50)
+    .attr("y", 90)
+    .attr("width", 67)
+    .attr("height", 21)
+    .attr("fill", "#008080"); // teal
+
   // Add Circles
+  svg.append("circle")
+    .attr("cx", 170)
+    .attr("cy", 100)
+    .attr("r", 21)
+    .attr("fill", "#4fa3d1"); // light blue
+
   // Add Lines
+  svg.append("line")
+    .attr("x1", 50)
+    .attr("y1", 150)
+    .attr("x2", 250)
+    .attr("y2", 150)
+    .attr("stroke", "#0b3c5d") // dark navy
+    .attr("stroke-width", 2);
+
   // Add Polygons
-</script>
+  svg.append("polygon")
+    .attr("points", "360,85 427,152 293,152")
+    .attr("fill", "#5dade2"); // sky blue
+
+  // Gradient circle (Source: w3schools.com)
+  // https://www.w3schools.com/graphics/svg_grad_linear.asp
+
+  const defs = svg.append("defs");
+
+  const gradient = defs.append("linearGradient")
+    .attr("id", "grad1")
+    .attr("x1", "0%")
+    .attr("y1", "0%")
+    .attr("x2", "100%")
+    .attr("y2", "0%");
+
+  gradient.append("stop")
+    .attr("offset", "0%")
+    .attr("stop-color", "blue");
+
+  gradient.append("stop")
+    .attr("offset", "100%")
+    .attr("stop-color", "pink");
+
+  // Ellipse using the gradient
+  svg.append("ellipse")
+    .attr("cx", 170)
+    .attr("cy", 230)
+    .attr("rx", 85)
+    .attr("ry", 55)
+    .attr("fill", "url(#grad1)");
+
+  // Smiley face
+  const g = svg.append("g").attr("transform", "translate(170,400)");
+  
+  g.append("circle").attr("r", 67).attr("fill", "#FFF1BF");
+  g.append("circle").attr("cx", -21).attr("cy", -21).attr("r", 8).attr("fill", "white");
+  g.append("circle").attr("cx", 21).attr("cy", -21).attr("r", 8).attr("fill", "white");
+  g.append("path").attr("d", "M -25 10 Q 0 35 25 10").attr("fill", "none").attr("stroke", "white").attr("stroke-width", 6).attr("stroke-linecap", "round");
+
+  // Sad face
+  const g2 = svg.append("g").attr("transform", "translate(320,400)");
+
+  g2.append("circle").attr("r", 67).attr("fill", "#1e3a8a");
+  g2.append("circle").attr("cx", -21).attr("cy", -21).attr("r", 8).attr("fill", "white");
+  g2.append("circle").attr("cx", 21).attr("cy", -21).attr("r", 8).attr("fill", "white");
+  g2.append("path")
+    .attr("d", "M -25 25 Q 0 -5 25 25")  // flipped curve to make frown :(
+    .attr("fill", "none")
+    .attr("stroke", "white")
+    .attr("stroke-width", 6)
+    .attr("stroke-linecap", "round");
+
+  // 6 sided star
+  const star = svg.append("g").attr("transform", "translate(530,110)");
+
+  star.append("polygon")
+    .attr("points", "0,-50 43,25 -43,25")
+    .attr("fill", "#8b5a2b");
+
+  star.append("polygon")
+    .attr("points", "0,50 43,-25 -43,-25")
+    .attr("fill", "#8b5a2b");
+
+  </script>
+  </body>
+  </html>
