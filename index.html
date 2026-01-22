@@ -1,13 +1,51 @@
 <!DOCTYPE html>
 <div id="container"></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script type="module"></script>
 
 <script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
+    console.log(d3); // test if d3 is loaded
+
+    // Add an SVG
+    const width = 1280;
+    const height = 720;
+    const svg = d3.select("#container").append("svg")
+        .attr("width", width)
+        .attr("height", height)
+        .style("border", "1px solid black")
+        .style("background-color", "deepskyblue");
+
+    // Add Rectangles
+    svg.append("rect")
+        .attr("x", 0)
+        .attr("y", height - height / 5)
+        .attr("width", width)
+        .attr("height", height / 5)
+        .style("fill", "green");
+
+    svg.append("rect")
+        .attr("x", width / 2 + 100)
+        .attr("y", height - height / 5 - 180)
+        .attr("width", 180)
+        .attr("height", 180)
+        .style("fill", "brown");
+
+    // Add Circles
+    svg.append("circle")
+        .attr("cx", width - 175)
+        .attr("cy", 125)
+        .attr("r", 60)
+        .style("fill", "yellow");
+
+    // Add Lines
+    // Add Polygons
+
+    svg.append("polygon")
+        .attr("transform", "translate(740, 296)")
+        .attr("width", 180)
+        .attr("height", 100)
+    .attr("points", [0, 100, 90, 0, 180, 100])
+    .style("fill", "lightslategray");
+
 </script>
