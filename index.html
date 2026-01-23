@@ -1,13 +1,306 @@
 <!DOCTYPE html>
 <div id="container"></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script type="module"></script>
 
 <script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
+    console.log(d3); // test if d3 is loaded
+
+    // Add an SVG
+
+    //blue background for sky
+    const width = 1280;
+    const height = 720;
+    const svg = d3.select("#container").append("svg")
+        .attr("id", "svg")
+        .attr("width", width)
+        .attr("height", height)
+        .style("border", "16px solid brown")
+        .style("background-color", "deepskyblue");
+
+    // Add Rectangles
+
+    //grass
+    svg.append("rect")
+        .attr("x", 0)
+        .attr("y", height - height / 5)
+        .attr("width", width)
+        .attr("height", height / 5)
+        .style("fill", "green");
+
+
+    //house
+    svg.append("rect")
+        .attr("x", width / 2 + 100)
+        .attr("y", height - height / 5 - 180)
+        .attr("width", 180)
+        .attr("height", 180)
+        .style("fill", "brown")
+        .attr("stroke", "maroon")
+        .attr("stroke-width", 2);
+
+
+    //door
+    svg.append("rect")
+        .attr("x", width / 2 + 170)
+        .attr("y", height - height / 5 - 60)
+        .attr("width", 40)
+        .attr("height", 60)
+        .style("fill", "lightgray")
+        .attr("stroke", "black");
+
+    //windows
+    svg.append("rect")
+        .attr("x", width / 2 + 100 + 15)
+        .attr("y", height - height / 5 - 180 + 40)
+        .attr("width", 40)
+        .attr("height", 40)
+        .style("fill", "lightblue")
+        .attr("stroke", "black");
+
+    svg.append("rect")
+        .attr("x", width / 2 + 100 + 140 - 15)
+        .attr("y", height - height / 5 - 180 + 40)
+        .attr("width", 40)
+        .attr("height", 40)
+        .style("fill", "lightblue")
+        .attr("stroke", "black");
+
+    svg.append("rect")
+
+
+    // Add Circles
+
+    //sun
+    svg.append("circle")
+        .attr("cx", width - 175)
+        .attr("cy", 135)
+        .attr("r", 60)
+        .style("fill", "yellow")
+        .attr("stroke", "gold")
+        .attr("stroke-width", 3);
+
+    //door knob
+    svg.append("circle")
+        .attr("cx", width /2 + 170 + 32)
+        .attr("cy", height - height / 5 - 60 + 30)
+        .attr("r", 3)
+        .style("fill", "black");
+
+    // Add Lines
+
+    //window beams
+    svg.append("line")
+        .attr("x1", width / 2 + 100 + 140 - 15)
+        .attr("x2", width / 2 + 100 + 140 + 25)
+        .attr("y1", height - height / 5 - 180 + 40 + 20)
+        .attr("y2", height - height / 5 - 180 + 40 + 20)
+        .attr("stroke", "black");
+
+    svg.append("line")
+        .attr("x1", width / 2 + 100 + 135 + 10)
+        .attr("x2", width / 2 + 100 + 135 + 10)
+        .attr("y1", height - height / 5 - 180 + 40)
+        .attr("y2", height - height / 5 - 180 + 40 + 40)
+        .attr("stroke", "black");
+
+    svg.append("line")
+        .attr("x1", width / 2 + 100 + 15)
+        .attr("x2", width / 2 + 100 + 55)
+        .attr("y1", height - height / 5 - 180 + 40 + 20)
+        .attr("y2", height - height / 5 - 180 + 40 + 20)
+        .attr("stroke", "black");
+
+    svg.append("line")
+        .attr("x1", width / 2 + 135)
+        .attr("x2", width / 2 + 135)
+        .attr("y1", height - height / 5 - 180 + 40)
+        .attr("y2", height - height / 5 - 180 + 40 + 40)
+        .attr("stroke", "black");
+
+
+    // sun beams group
+
+    const SunBeams = svg.append("g")
+        .attr("id", "sun-beams")
+
+    SunBeams.append("line")
+        .attr("x1", width - 175 - 70)
+        .attr("x2", width - 175 - 130)
+        .attr("y1", 139)
+        .attr("y2", 139)
+        .attr("stroke", "yellow")
+        .attr("stroke-width", 8);
+
+    SunBeams.append("line")
+        .attr("x1", width - 175 + 70)
+        .attr("x2", width - 175 + 130)
+        .attr("y1", 139)
+        .attr("y2", 139)
+        .attr("stroke", "yellow")
+        .attr("stroke-width", 8);
+
+    SunBeams.append("line")
+        .attr("x1", width - 175 - 4)
+        .attr("x2", width - 175 - 4)
+        .attr("y1", 205)
+        .attr("y2", 265)
+        .attr("stroke", "yellow")
+        .attr("stroke-width", 8);
+
+    SunBeams.append("line")
+        .attr("x1", width - 175 - 4)
+        .attr("x2", width - 175 - 4)
+        .attr("y1", 65)
+        .attr("y2", 5)
+        .attr("stroke", "yellow")
+        .attr("stroke-width", 8);
+
+    SunBeams.append("line")
+        .attr("x1", width - 175 - 60)
+        .attr("x2", width - 175 - 110)
+        .attr("y1", 180)
+        .attr("y2", 225)
+        .attr("stroke", "yellow")
+        .attr("stroke-width", 8);
+
+    SunBeams.append("line")
+        .attr("x1", width - 175 + 60)
+        .attr("x2", width - 175 + 110)
+        .attr("y1", 180)
+        .attr("y2", 225)
+        .attr("stroke", "yellow")
+        .attr("stroke-width", 8);
+
+    SunBeams.append("line")
+        .attr("x1", width - 175 - 60)
+        .attr("x2", width - 175 - 110)
+        .attr("y1", 95)
+        .attr("y2", 50)
+        .attr("stroke", "yellow")
+        .attr("stroke-width", 8);
+
+    SunBeams.append("line")
+        .attr("x1", width - 175 + 60)
+        .attr("x2", width - 175 + 110)
+        .attr("y1", 95)
+        .attr("y2", 50)
+        .attr("stroke", "yellow")
+        .attr("stroke-width", 8);
+
+
+    // Add Polygons
+
+    //roof
+    svg.append("polygon")
+        .attr("transform", "translate(740, 296)")
+        .attr("width", 180)
+        .attr("height", 100)
+        .attr("points", [0, 100, 90, 0, 180, 100])
+        .style("fill", "lightslategray")
+        .attr("stroke", "darkslategray")
+        .attr("stroke-width", 2);
+
+
+    //lightning (only shown when hovering the cloud, opacity 0 by default)
+    svg.append("polygon")
+        .attr("id", "lightning")
+        .attr("width", 180)
+        .attr("height", 100)
+        .attr("points", [
+            400, 275, 500, 375,
+            430, 375, 530, 475,
+            460, 475, 550, 575,
+            410, 455, 470, 455,
+            360, 355, 430, 355,
+            320, 270
+        ])
+        .style("fill", "yellow")
+        .attr("stroke", "gold")
+        .attr("stroke-width", 3)
+        .style("opacity", 0);
+
+
+    //path
+
+    //points for cloud path
+    const cloudPoints = [
+        [200, 250],
+        [600, 250],
+        [620, 200],
+        [540, 130],
+        [510, 130],
+        [475, 100],
+        [420, 95],
+        [385, 125],
+        [310, 75],
+        [255, 65],
+        [190, 105],
+        [150, 150],
+        [155, 230],
+        [200, 250]
+    ]
+
+    //points for burnt grass patch path
+    const burnPoints = [
+        [540, 576],
+        [540, 591],
+        [560, 595],
+        [560, 576]
+    ]
+
+    //connects cloud & burn paths w/ a curve, used AI to figure out how to get the curve I wanted
+    const cloudMaker = d3.line()
+        .x(d => d[0])
+        .y(d => d[1])
+        .curve(d3.curveCatmullRom)
+
+    const burnMaker = d3.line()
+        .x(d => d[0])
+        .y(d => d[1])
+        .curve(d3.curveCardinal)
+
+    //cloud, when hover goes darker & creates lightning bolt + burnt grass patch
+    svg.append("path")
+        .datum(cloudPoints)
+        .attr("d", cloudMaker)
+        .style("fill", "ghostwhite")
+        .attr("stroke", "black")
+        .attr("stroke-width", 3)
+        .on("mouseover", function () {
+            d3.select(this)
+                .style("fill", "darkgray")
+            d3.select("#lightning")
+                .style("opacity", 1)
+            d3.select("#burn")
+                .style("opacity", 1)
+            d3.select("#sun-beams")
+                .style("opacity", 0)
+            d3.select("#svg")
+                .style("background-color", "steelblue");
+
+        })
+        .on("mouseout", function () {
+            d3.select(this)
+                .style("fill", "ghostwhite")
+            d3.select("#lightning")
+                .style("opacity", 0)
+            d3.select("#burn")
+                .style("opacity", 0)
+            d3.select("#sun-beams")
+                .style("opacity", 1)
+            d3.select("#svg")
+                .style("background-color", "deepskyblue");
+        });
+
+    //burnt grass patch opacity 0 by default, only appears when hovering cloud
+    svg.append("path")
+        .datum(burnPoints)
+        .attr("id", "burn")
+        .attr("d", burnMaker)
+        .style("fill", "black")
+        .style("opacity", 0);
+
+
 </script>
