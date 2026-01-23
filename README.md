@@ -1,4 +1,4 @@
-Website: https://jakedepietro.github.io/a1-ghd3
+Website: https://jakedepietro.github.io/a1-ghd3/
 
 The sources I used to learn the syntax for the shapes are linked here:
 
