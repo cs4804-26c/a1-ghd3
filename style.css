@@ -4,6 +4,7 @@ body {
     height: 100vh;
     padding: 0;
     margin: 0;
+    font-family: sans-serif;
 }
 h1 {
     text-align: center;
@@ -18,7 +19,7 @@ g {
 }
 .chart-section {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
 }
 .chart-changer-buttons {
     display: flex;
@@ -29,7 +30,7 @@ g {
 button {
     width: fit-content;
 }
-@media  (max-width: 800px) {
+@media  (max-width: 1500px) {
 .chart-section {
     display: flex;
     flex-direction: column;
@@ -41,4 +42,35 @@ button {
     align-self: center;
     flex-direction: row;
 }
+}
+
+#tooltip {
+  position: absolute;
+  width: 100px;
+  padding: 10px;
+  background-color: #3d3b3b;
+  color: #fff;
+  font-size: 13px;
+  border-radius: 5px;
+  z-index: 10;
+}
+
+#tooltip.hidden {
+  visibility: hidden;
+}
+ul {
+    font-size: 20px;
+    font-family:sans-serif;
+    width: 70%;
+}
+.key {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    background-color: aqua;
+    border-radius: 0%;
+    margin: 5px;
+    order: 1;
 }
