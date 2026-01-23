@@ -1,13 +1,174 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>D3 Shapes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    h1 {
+      color: #333;
+    }
+    #container {
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>A1: Rohit's D3.js Shapes</h1>
+  <p style="background: #f5f5f5; padding: 10px 15px; border-left: 4px solid steelblue; max-width: 568px; margin-bottom: 20px;">
+    <strong>Interactivity:</strong> Hover on a shape to highlight it, then you can click on it and it'll change colors.
+  </p>
+  <div id="container"></div>
 
-<script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script>
+    // setup SVG canvas
+    var svg = d3.select("#container")
+      .append("svg")
+      .attr("width", 600)
+      .attr("height", 400);
+
+    // circle data
+    svg.append("circle")
+      .attr("cx", 100)
+      .attr("cy", 100)
+      .attr("r", 40)
+      .attr("fill", "steelblue");
+
+    svg.append("circle")
+      .attr("cx", 200)
+      .attr("cy", 150)
+      .attr("r", 30)
+      .attr("fill", "coral");
+
+    svg.append("circle")
+      .attr("cx", 150)
+      .attr("cy", 250)
+      .attr("r", 25)
+      .attr("fill", "mediumseagreen");
+
+    // rectangle data
+    svg.append("rect")
+      .attr("x", 300)
+      .attr("y", 50)
+      .attr("width", 80)
+      .attr("height", 60)
+      .attr("fill", "purple");
+
+    svg.append("rect")
+      .attr("x", 400)
+      .attr("y", 120)
+      .attr("width", 100)
+      .attr("height", 50)
+      .attr("fill", "orange");
+
+    svg.append("rect")
+      .attr("x", 320)
+      .attr("y", 200)
+      .attr("width", 70)
+      .attr("height", 70)
+      .attr("fill", "teal");
+
+    // line data
+    svg.append("line")
+      .attr("x1", 100)
+      .attr("y1", 100)
+      .attr("x2", 300)
+      .attr("y2", 80)
+      .attr("stroke", "red")
+      .attr("stroke-width", 3);
+
+    svg.append("line")
+      .attr("x1", 200)
+      .attr("y1", 150)
+      .attr("x2", 400)
+      .attr("y2", 145)
+      .attr("stroke", "darkblue")
+      .attr("stroke-width", 2);
+
+    svg.append("line")
+      .attr("x1", 150)
+      .attr("y1", 250)
+      .attr("x2", 320)
+      .attr("y2", 235)
+      .attr("stroke", "green")
+      .attr("stroke-width", 2);
+
+    // triangle data
+    svg.append("polygon")
+      .attr("points", "500,300 550,380 450,380")
+      .attr("fill", "gold");
+
+    // diamond data
+    svg.append("polygon")
+      .attr("points", "250,300 300,350 250,400 200,350")
+      .attr("fill", "dodgerblue");
+
+    // curve path
+    svg.append("path")
+      .attr("d", "M 50 380 Q 100 340 150 380 T 250 380")
+      .attr("fill", "none")
+      .attr("stroke", "crimson")
+      .attr("stroke-width", 3);
+
+    // star path
+    svg.append("path")
+      .attr("d", "M 480 50 L 490 80 L 520 80 L 495 100 L 505 130 L 480 110 L 455 130 L 465 100 L 440 80 L 470 80 Z")
+      .attr("fill", "hotpink");
+
+    // arc path
+    svg.append("path")
+      .attr("d", "M 350 320 A 50 50 0 0 1 450 320")
+      .attr("fill", "none")
+      .attr("stroke", "darkviolet")
+      .attr("stroke-width", 4);
+
+    // hover interactivity for filled shapes
+    svg.selectAll("circle, rect, polygon, path[fill]:not([fill='none'])")
+      .on("mouseover", function() {
+        d3.select(this)
+          .attr("opacity", 0.7)
+          .attr("stroke", "black")
+          .attr("stroke-width", 3);
+      })
+      .on("mouseout", function() {
+        d3.select(this)
+          .attr("opacity", 1)
+          .attr("stroke", null)
+          .attr("stroke-width", null);
+      });
+
+    // hover interactivity for lines 
+    svg.selectAll("line, path[stroke]:not([fill]):not([fill='none']) ~ path, path[fill='none'][stroke]")
+      .on("mouseover", function() {
+        d3.select(this).attr("opacity", 0.7);
+      })
+      .on("mouseout", function() {
+        d3.select(this).attr("opacity", 1);
+      });
+
+    // click interactivity 
+    var colors = ["tomato", "steelblue", "gold", "mediumseagreen", "purple", "coral", "teal", "hotpink"];
+    
+    svg.selectAll("circle, rect, polygon, path[fill]:not([fill='none'])")
+      .style("cursor", "pointer")
+      .on("click", function() {
+        var randomColor = colors[Math.floor(Math.random() * colors.length)];
+        d3.select(this).attr("fill", randomColor);
+      });
+
+    // click interactivity (for lines)
+    svg.selectAll("line, path[stroke][fill='none']")
+      .style("cursor", "pointer")
+      .on("click", function() {
+        var randomColor = colors[Math.floor(Math.random() * colors.length)];
+        d3.select(this).attr("stroke", randomColor);
+      });
+
+    console.log("D3 loaded:", d3.version);
+  </script>
+</body>
+</html>

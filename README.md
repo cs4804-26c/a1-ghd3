@@ -1,87 +1,52 @@
-Assignment 1 - Hello World: GitHub and d3  
-===
+# Assignment 1 (Rohit Tallapragada)
 
-This is a starting project to make sure you can write and host a webpage that generates graphics using d3. 
+**Live Demo Link:** https://rohitt415.github.io/a1-RohitT/
 
-The primary goal is to be able to generate graphics primitives (circles, rectangles, lines, polygons) at different locations on the screen with different colors. 
+## Description
 
-The secondary goals are to 1) introduce you to coding on GitHub, including creating a gh-pages branch to host your visualizations, and 2) teach you how to host your web-based visualizations on a web-server, which opens up a world of possibilities.
+For this assignment, I made a D3.js visualization using four types of SVG graphics primitives: circles, rectangles, lines, and paths. Each one uses different colors so the canvas has a more varied and visually-interesting aesthetic.
 
-You may write everything from scratch, or start with demo programs from books or the web. 
-If you do start with code that you found on any project, you **must identify** the source of the code in your README and, most importantly, make non-trivial changes to the code to make it your own so you really learn what you're doing.
-For AI-generated code, please see the policy in the syllabus.
+**Interactivity:**
+- Hover over a shape to see it highlighted
+- Click on a shape to change its color
 
-For example, you could download one of the d3.js examples, read it through so you understand what it's doing, and then change the appearance of the graphical output to use different color schemes, different primitive shapes, different layouts of the primitives, and so on.
+## Shapes Used
 
-Resources
----
+- **Circles** : Blue, coral, and sea green
+- **Rectangles** : Purple, orange, and teal  
+- **Lines** : Red, dark blue, and green connecting shapes across the canvas
+- **Polygons** : Gold triangle, and blue diamond
+- **Paths** : 
+  - A curve (wave shape)
+  - A star shape 
+  - An arc
 
-If you need a JavaScript/HTML/CSS refresher, see [JavaScript Codeacademy](https://www.codecademy.com/en/tracks/javascript) or find one of your choosing on the web.
+I chose colors that I believed looked the most interesting and matched each other nicely.
 
-If you need a Git/GitHub refreseher, some possible resources include [Getting Started with GitHub](https://help.github.com/categories/bootcamp/), the [GitHub Guides](https://guides.github.com/) (especially the ones on Hello World, and Understanding the GitHub Flow, and Forking Projects), and [CodeSchool's Try Git Course](https://www.codeschool.com/courses/try-git).
+## Technical Achievements
 
-Requirements
----
+1. **SVG Experience**: Used multiple SVG path command types.
+   
+2. **Event Handling**: Put mouse event listeners using D3's `.on()` method for `mouseover`, `mouseout`, and `click` events.
 
-1. Your project should contain at least four kinds of graphics primitives (circles, rectangles, lines, polygons) in different colors. 
-2. Your document should identify the sources of the code if you start with code that you found. 
-3. Your code should be forked from the GitHub repo and linked using GitHub pages. See the "GitHub Details" section below for detailed instructions on how to do this.
+3. **Dynamic Attribute Changes**: Used `d3.select(this)` to modify the element attributes in response to a user's interactions.
 
-GitHub Details
----
+## Design Achievements
 
-- Fork the GitHub Repository for Assignment 1. You now have a copy associated with your username.
-- Make changes to index.html to fulfill the project requirements. 
-- Make sure your "main" branch matches your "gh-pages" branch. See the GitHub Guides referenced above if you need help on making branches match. Spend some time learning this if you're new!
-- Edit the README.md with a link to your gh-pages site "http://YourUsernameGoesHere.github.io/01-ghd3/index.html".
+1. **Color Choices**: Used a color scheme that provide good contrast against the white background while maintaining still visual variety so it looks interesting and vibrant. I used named CSS colors for readability.
 
-Submission Details
----
-- To submit, make a [Pull Request](https://help.github.com/articles/using-pull-requests/) on the original repository.
-- Note: name your pull request using the following scheme: 
-```
-a1-your Gh username-your first name-your lastname
+2. **Composition**: Organized shapes into groupings to keep things clean and simple; circles on the left, rectangles on the right, polygons at the bottom.
 
-```
+3. **Visual Variety**: Use three different path types (curve, closed shape, arc) to show off the different applications of the `<path>` element.
 
-Vis Details
----
+4. **Hovering**: Added visual feedback on hover (opacity change + black outline) so users can know if the hovering is functioning or not.
 
-For this project you should use d3.js. Later projects will use other tools (e.g. Python libraries), but d3 is the industry standard for now.
-You can learn from examples on the [d3.js](http://d3js.org) site or start from scratch.
+5. **Click Interaction**: Clicking any filled shape changes it to a random color, so users have the ability to somewhat customize the layout and aesthetic while also having some level of gamified interactivity (since it's random).
 
-See the [Using d3js](https://github.com/mbostock/d3/wiki#using) documentation for how to run your own local server.
+**AI Usage**: Chatgpt 4o (free) was used to give me instructions on how to format this README, specifically on how to add screenshots into a README file.
 
-Creative solutions are welcome! In the past I've seen recreations of paintings, interactives, and more.
+## Screenshots
 
-Please go beyond the minimum requirements of this project-- we've made it SUPER basic so you can explore, or fill in any gaps in your understanding of web coding.
-Experiment with other aspects of the [d3 API](https://github.com/mbostock/d3/wiki/API-Reference) and [d3 Tutorials](https://github.com/mbostock/d3/wiki/Tutorials). 
-Try making the elements interactive, for example, or animate them.
+![Visualization Screenshot 1](Screenshot%202026-01-23%20130932.png)
 
-Grading
----
-
-Grades are on a 120 point scale. 
-96 points will be graded for functionality: the program does what the assignment requests with an informative README. 
-
-We will use Google Chrome to view submissions. 
-Be sure to test your code there.
-
-Below are some, but not necessarily all, of the key points we will consider during grading:
-
-- Circles and Rectangles  
-- Lines  
-- Paths  
-- Different colors  
-- README Quality
-    - A description of what you have created. 1-2 screenshots are recommended for the README.  
-    - A working link to the hosted files (usually the gh-pages 'live' url)  
-    - Section for Technical and Design Achievements
-
-Technical Achievement Desription -- 12  
-Design Achievement Description -- 12
-
-Remember, it is up to *you* to define what constitutes a technical and design achievements.
-Be ambitious as these are designed to allow you to shape your learning.
-These are the only way to move from B to A territory.
-
+![Visualization Screenshot 2](Screenshot%202026-01-23%20131006.png)
