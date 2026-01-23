@@ -1,13 +1,145 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nighthawks - light</title>
+</head>
+<body>
 <div id="container"></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script type="module">
-
-<script>
+//Using W3 schools reference guides for SVG elements
+//Used D3 documentation for the general structure of append statements
+  
   console.log(d3); // test if d3 is loaded
   // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
+  const svg = d3.create("svg").attr("width", 640).attr("height",400);
+  
+  //start Nighthawks
+  //red houses in the background
+  svg.append("rect").attr("x", 0).attr("y",0).attr("width",640).attr("height",100)
+    .attr("fill","#a6300c"); //red houses base
+  //red house windows
+  svg.append("rect").attr("x", 0).attr("y",15).attr("width",25).attr("height",65)
+    .attr("fill","#1f1704") //window 1
+  svg.append("rect").attr("x", 65).attr("y",16).attr("width",38).attr("height",65)
+    .attr("fill","#1f1704").attr("transform", "rotate(1,65,15)"); //window 2
+  svg.append("rect").attr("x", 140).attr("y",16).attr("width",38).attr("height",65)
+    .attr("fill","#1f1704").attr("transform", "rotate(1,140,15)"); //window 3
+  svg.append("rect").attr("x", 215).attr("y",17).attr("width",38).attr("height",65)
+    .attr("fill","#1f1704").attr("transform", "rotate(1,215,15)"); //window 4
+  svg.append("rect").attr("x", 290).attr("y",17).attr("width",38).attr("height",65)
+    .attr("fill","#1f1704").attr("transform", "rotate(1,290,15)"); //window 5
+  svg.append("rect").attr("x", 365).attr("y",18).attr("width",38).attr("height",65)
+    .attr("fill","#1f1704").attr("transform", "rotate(1,365,16)"); //window 6
+
+  //curtains
+  svg.append("rect").attr("x", 0).attr("y",15).attr("width",25).attr("height",44)
+    .attr("fill","#157358") //window 1
+  svg.append("rect").attr("x", 65).attr("y",16).attr("width",38).attr("height",17)
+    .attr("fill","#157358").attr("transform", "rotate(1,65,15)"); //window 2
+  svg.append("rect").attr("x", 140).attr("y",16).attr("width",38).attr("height",35)
+    .attr("fill","#157358").attr("transform", "rotate(1,140,15)"); //window 3
+  svg.append("rect").attr("x", 215).attr("y",17).attr("width",38).attr("height",36)
+    .attr("fill","#157358").attr("transform", "rotate(1,215,15)"); //window 4
+  svg.append("rect").attr("x", 290).attr("y",17).attr("width",38).attr("height",20)
+    .attr("fill","#157358").attr("transform", "rotate(1,290,15)"); //window 5
+  svg.append("rect").attr("x", 365).attr("y",18).attr("width",38).attr("height",65)
+    .attr("fill","#157358").attr("transform", "rotate(1,365,16)"); //window 6
+
+    //basic structure of painting
+  svg.append("polygon").attr("points", "0,400 640,400 640,250 0,300")
+    .attr("fill", "#5c9e80"); //sidewalk
+  
+  svg.append("polygon").attr("points", "250,110 640,95 640,300 250,270")
+    .attr("fill", "#e0de90"); //internal wall
+  svg.append("rect").attr("x", 600).attr("y",150).attr("width",30).attr("height",150)
+    .attr("fill","#ab7f1a")//inside door
+  svg.append("circle").attr("r",5).attr("cx",615).attr("cy",190).attr("fill","#402e05"); //door decor
+
+  //window and store front
+  svg.append("polygon").attr("points", "0,100 0,267 250,270 540,270 540,125 250,115 250,100")
+    .attr("fill", "#084d36"); //window and store front
+  svg.append("rect").attr("x", 30).attr("y",125).attr("width",75).attr("height",115)
+    .attr("fill","#1f1704").attr("transform", "rotate(-1,30,150)");//left window
+  svg.append("rect").attr("x", 30).attr("y",210).attr("width",75).attr("height",30)
+    .attr("fill","#7d490a").attr("transform", "rotate(-1,30,114)");//left window brown box
+  svg.append("rect").attr("x", 115).attr("y",113).attr("width",45).attr("height",140)
+    .attr("fill","#1f1704").attr("transform", "rotate(-1,115,115)");//door
+  svg.append("rect").attr("x", 170).attr("y",125).attr("width",75).attr("height",115)
+    .attr("fill","#1f1704").attr("transform", "rotate(-1,170,125)");//right window
+  svg.append("rect").attr("x", 171).attr("y",210).attr("width",75).attr("height",30)
+    .attr("fill","#7d490a").attr("transform", "rotate(-1,170,210)");//right window brown box
+  svg.append("line").attr("x1",180).attr("y1",125).attr("x2",181).attr("y2",240)
+  .attr("stroke", "#26422d").attr("stroke-width",5); //line that intersects right window
+  svg.append("rect").attr("x", 285).attr("y",125).attr("width",75).attr("height",115)
+    .attr("fill","#1f1704").attr("transform", "rotate(-1,200,125)");//store 2 L window
+  svg.append("rect").attr("x", 370).attr("y",127).attr("width",45).attr("height",136)
+    .attr("fill","#1f1704").attr("transform", "rotate(-1,115,115)");//store 2 door
+  svg.append("rect").attr("x", 430).attr("y",129).attr("width",75).attr("height",115)
+    .attr("fill","#1f1704").attr("transform", "rotate(-1,200,125)");//store 2 R window
+  svg.append("polygon").attr("points", "250,270 540,270 540,125 250,115 250,100")
+  .attr("opacity", 0.3).attr("fill", "#9e5d55"); //window and store front opacity (thru window)
+
+  svg.append("polygon").attr("points", "0,0 640,0 640,99 125,45 125,250 0,250").attr("opacity", 0.3)
+  .attr("fill", "#1a0f02") //outside shadow
+  svg.append("polygon").attr("points", "0,315 0,265 250,255 375,265")
+    .attr("fill", "#646769"); //street
+  svg.append("polygon").attr("points", "250,270 330,264 330, 280")
+    .attr("fill", "#84bf9b"); //internal rim of outer wall
+  svg.append("polygon").attr("points", "330,285 330,260 550,245 640,265 640,300")
+    .attr("fill", "#632110"); //counter
+  svg.append("polygon").attr("points", "360,265 530,255 560,255 640,275 640,290")
+    .attr("fill", "black").attr("opacity", 0.2); //counter shadow
+  svg.append("line").attr("x1",287).attr("y1",107).attr("x2",287).attr("y2",275)
+  .attr("stroke", "#98d9b4").attr("stroke-width",5); //third line from left
+  svg.append("polygon").attr("points", "640,400 250,325 250,270 640,300")
+    .attr("fill", "#26422d"); //bottom wall
+  svg.append("polygon").attr("points", "640,0 640,95 250,110 250,70")
+    .attr("fill", "#26422d"); //top wall
+  svg.append("line").attr("x1",253).attr("y1",110).attr("x2",253).attr("y2",270)
+  .attr("stroke", "#b4ede7").attr("stroke-width",5); //outermost line for window
+  svg.append("line").attr("x1",273).attr("y1",107).attr("x2",273).attr("y2",275)
+  .attr("stroke", "#26422d").attr("stroke-width",5); //second line from left
+  svg.append("line").attr("x1",585).attr("y1",90).attr("x2",585).attr("y2",300)
+  .attr("stroke", "#26422d").attr("stroke-width",5); //rightmost line
+  svg.append("rect").attr("x", 275).attr("y",30).attr("width",400).attr("height",32)
+    .attr("fill","#593323").attr("transform", "rotate(-8.5,300,30)"); //sign
+
+//writing Woo on the sign with path for W and circles for 00
+
+  //path
+  const wCoords = [
+  [380, 24],[400, 40],[410, 29],[420, 38],[435, 18]
+]; 
+  const lineGenerator = d3.line();
+  const pathData = lineGenerator(wCoords);
+  svg.append("path").attr("d", pathData).attr("stroke", "#6e5d10").attr("fill", "none").attr("stroke-width", 5);
+
+  svg.append("circle").attr("r",10).attr("cx",450).attr("cy",24).attr("fill","none")
+  .attr("stroke", "#6e5d10").attr("stroke-width", 5); //first O
+  svg.append("circle").attr("r",10).attr("cx",475).attr("cy",22).attr("fill","none")
+  .attr("stroke", "#6e5d10").attr("stroke-width", 5); //second O
+  
+  //turning lights on and off
+  //using d3 documentation "Handling events" for reference
+  //using JavaScript lessons on codecademy for if, then syntax
+  let lightOn = true;
+  
+  let wholeShadow = svg.append("rect").attr("x", 0).attr("y",0).attr("width",640).attr("height",400)
+    .attr("fill","#1a0f02").attr("opacity", 0); //whole shadow
+  let insideShadow = svg.append("polygon").attr("points", "250,270 250,110 640,95 640,300")
+    .attr("fill", "#1a0f02").attr("opacity", 0); //inside shadow
+
+  const lightChange = svg.append("rect").attr("x", 590).attr("y", 200)
+    .attr("width", 5).attr("height", 7).attr("fill", "#38230a")
+    .on("click",() => {
+      lightOn = !lightOn;
+      wholeShadow.attr("opacity", lightOn ? 0 : 0.45);
+      insideShadow.attr("opacity", lightOn ? 0 : 0.5);
+    })
+  
+  document.getElementById("container").append(svg.node());
 </script>
+</body>
+</html>
