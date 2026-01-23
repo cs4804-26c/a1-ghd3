@@ -13,6 +13,7 @@
     const width = 1280;
     const height = 720;
     const svg = d3.select("#container").append("svg")
+        .attr("id", "svg")
         .attr("width", width)
         .attr("height", height)
         .style("border", "16px solid brown")
@@ -119,8 +120,12 @@
         .attr("stroke", "black");
 
 
-    // sun beams
-    svg.append("line")
+    // sun beams group
+
+    const SunBeams = svg.append("g")
+        .attr("id", "sun-beams")
+
+    SunBeams.append("line")
         .attr("x1", width - 175 - 70)
         .attr("x2", width - 175 - 130)
         .attr("y1", 139)
@@ -128,7 +133,7 @@
         .attr("stroke", "yellow")
         .attr("stroke-width", 8);
 
-    svg.append("line")
+    SunBeams.append("line")
         .attr("x1", width - 175 + 70)
         .attr("x2", width - 175 + 130)
         .attr("y1", 139)
@@ -136,7 +141,7 @@
         .attr("stroke", "yellow")
         .attr("stroke-width", 8);
 
-    svg.append("line")
+    SunBeams.append("line")
         .attr("x1", width - 175 - 4)
         .attr("x2", width - 175 - 4)
         .attr("y1", 205)
@@ -144,7 +149,7 @@
         .attr("stroke", "yellow")
         .attr("stroke-width", 8);
 
-    svg.append("line")
+    SunBeams.append("line")
         .attr("x1", width - 175 - 4)
         .attr("x2", width - 175 - 4)
         .attr("y1", 65)
@@ -152,7 +157,7 @@
         .attr("stroke", "yellow")
         .attr("stroke-width", 8);
 
-    svg.append("line")
+    SunBeams.append("line")
         .attr("x1", width - 175 - 60)
         .attr("x2", width - 175 - 110)
         .attr("y1", 180)
@@ -160,7 +165,7 @@
         .attr("stroke", "yellow")
         .attr("stroke-width", 8);
 
-    svg.append("line")
+    SunBeams.append("line")
         .attr("x1", width - 175 + 60)
         .attr("x2", width - 175 + 110)
         .attr("y1", 180)
@@ -168,7 +173,7 @@
         .attr("stroke", "yellow")
         .attr("stroke-width", 8);
 
-    svg.append("line")
+    SunBeams.append("line")
         .attr("x1", width - 175 - 60)
         .attr("x2", width - 175 - 110)
         .attr("y1", 95)
@@ -176,7 +181,7 @@
         .attr("stroke", "yellow")
         .attr("stroke-width", 8);
 
-    svg.append("line")
+    SunBeams.append("line")
         .attr("x1", width - 175 + 60)
         .attr("x2", width - 175 + 110)
         .attr("y1", 95)
@@ -245,7 +250,7 @@
         [560, 576]
     ]
 
-    //connects cloud & burn paths w/ a curve
+    //connects cloud & burn paths w/ a curve, used AI to figure out how to get the curve I wanted
     const cloudMaker = d3.line()
         .x(d => d[0])
         .y(d => d[1])
@@ -269,15 +274,24 @@
             d3.select("#lightning")
                 .style("opacity", 1)
             d3.select("#burn")
-                .style("opacity", 1);
+                .style("opacity", 1)
+            d3.select("#sun-beams")
+                .style("opacity", 0)
+            d3.select("#svg")
+                .style("background-color", "steelblue");
+
         })
         .on("mouseout", function () {
             d3.select(this)
                 .style("fill", "ghostwhite")
             d3.select("#lightning")
-                .style("opacity", 0);
+                .style("opacity", 0)
             d3.select("#burn")
-                .style("opacity", 0);
+                .style("opacity", 0)
+            d3.select("#sun-beams")
+                .style("opacity", 1)
+            d3.select("#svg")
+                .style("background-color", "deepskyblue");
         });
 
     //burnt grass patch opacity 0 by default, only appears when hovering cloud
