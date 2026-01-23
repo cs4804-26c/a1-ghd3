@@ -94,6 +94,64 @@ svg.append('ellipse')
 drawRing(frontRings, 60, 0.4);
 drawRing(frontRings, 40, 0.8);
 
+// Points generated using image-map.net
+let satellite_points = '480,664,571,744,558,759,496,707,306,922,427,1031,620,817,558,759,571,744,670,833,746,773,745,773,717,813,702,856,704,903,774,824,827,849,798,800,866,721,819,727,772,748,746,773,746,773,782,705,687,620,701,604,763,658,953,442,831,334,640,549,701,604,687,620,594,536';
+let innerPanel_R_points = '496,750,581,826,529,883,444,806';
+let outerPanel_R_points = '400,857,485,933,433,990,348,913';
+let innerPanel_L_points = '731,486,816,562,764,619,679,542';
+let outerPanel_L_points = '832,376,917,452,865,509,780,432';
+
+// Define satellite scale
+let satScale = d3.scaleLinear()
+.domain([250, 1050])
+.range([x(30), y(30)]);
+
+// Satellite Body
+let satellite = svg.append('polygon')
+.attr('fill', 'darkGrey').attr('fill-opacity', '0.8');
+
+// Satellite Details
+let IR_panel = svg.append('polygon')
+.attr('fill', 'lightGrey').attr('fill-opacity', '0.8');
+let OR_panel = svg.append('polygon')
+.attr('fill', 'lightGrey').attr('fill-opacity', '0.8');
+let IL_panel = svg.append('polygon')
+.attr('fill', 'lightGrey').attr('fill-opacity', '0.8');
+let OL_panel = svg.append('polygon')
+.attr('fill', 'lightGrey').attr('fill-opacity', '0.8');
+
+// Function to draw animation
+function move(object, points) {
+	let xOffset = x(60);
+	let top = -y(20);
+	let bottom = y(30);
+	let time = 5000;
+
+	object.attr('points', points.split(',').map((point, j) => {
+		return satScale(point) + (j%2 ? top : xOffset);
+	}))
+	.transition()
+	.duration(time)
+	.attr('points', points.split(',').map((point, j) => {
+		return satScale(point) + (j%2 ? bottom : xOffset);
+	}))
+	.transition()
+	.duration(time)
+	.attr('points', points.split(',').map((point, j) => {
+		return satScale(point) + (j%2 ? top : xOffset);
+	}))
+	.on('end', repeat)
+}
+
+// Function to loop animation
+function repeat() {
+	move(satellite, satellite_points);
+	move(IR_panel, innerPanel_R_points);
+	move(OR_panel, outerPanel_R_points);
+	move(IL_panel, innerPanel_L_points);
+	move(OL_panel, outerPanel_L_points);
+}
+
 // Top Border
 svg.append('line')
 .attr('x1', 0).attr('y1', 0)
@@ -118,6 +176,7 @@ svg.append('line')
 .attr('x2', x(100)).attr('y2', 0)
 .attr('stroke', 'greenYellow').attr('stroke-width', 15);
 
+repeat();
 
 // Append SVG to HTML Body
 container.append(svg.node());
