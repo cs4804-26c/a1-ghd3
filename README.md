@@ -1,7 +1,7 @@
 # Assignment 1 — GitHub + D3
 
 ## Live Site (GitHub Pages)
-https://github.com/brendanr11/a1-ghd3/blob/main/index.html
+https://brendanr11.github.io/a1-ghd3/
 
 ## Overview
 This project is a small D3 dashboard that visualizes two sample datasets. It uses a bar chart for “value,” overlays points for a second metric, and draws a trend line across the points. A small “Primitive Gallery” is included to explicitly demonstrate the required D3 primitives.
