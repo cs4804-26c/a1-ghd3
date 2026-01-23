@@ -1,6 +1,27 @@
 Assignment 1 - Hello World: GitHub and d3  
 ===
 
+Website link: https://esthermao.github.io/a1-ghd3-emao/
+<img width="843" height="585" alt="Screenshot 2026-01-23 at 11 37 12 AM" src="https://github.com/user-attachments/assets/e1ec6234-c375-43e1-b8a0-fdb23738e536" />
+
+Technical Achievements:
+---
+- Created a working webpage to display the SVG and its graphics
+- Generated various shapes with different details like shading and outline
+- Implemented a helper function for creating polygons without needing to manually figure out x and y coordinates
+- Circles can change color and expand if you hover over them
+- Polygons repeatedly rotate when clicked
+
+
+Design Achievements:
+---
+- Experimented with different hex codes to make coloring more cohesive and playful
+- Added interactive animations to make webpage more interesting
+- Played around with placement of different objects to create a more appealing visual
+- ** Utilized online d3 tutorials and resources as well as Claude AI to help get started on syntax, troubleshoot, and also help calculate spacing between different objects and for polygon points. 
+
+Assignment details
+---
 This is a starting project to make sure you can write and host a webpage that generates graphics using d3. 
 
 The primary goal is to be able to generate graphics primitives (circles, rectangles, lines, polygons) at different locations on the screen with different colors. 
