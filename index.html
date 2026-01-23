@@ -1,13 +1,173 @@
-<!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A1 – Hello D3</title>
+  <style>
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      margin: 24px;
+    }
+    svg {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
 
-<script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
-</script>
+  <h1>Assignment 1 - Hello World</h1>
+  <p>Hover over the doors to knock on them</p>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script>
+    const width = 800;
+    const height = 450;
+
+    const svg = d3.select("body")
+      .append("svg")
+      .attr("width", width)
+      .attr("height", height);
+
+    // Grass
+    svg.append("line")
+      .attr("x1", 0)
+      .attr("y1", 400)
+      .attr("x2", 800)
+      .attr("y2", 400)
+      .attr("stroke", "forestgreen")
+      .attr("stroke-width", 100)
+      .attr("stroke-linecap", "round");
+
+    // Road
+    svg.append("line")
+      .attr("x1", 0)
+      .attr("y1", 400)
+      .attr("x2", 800)
+      .attr("y2", 400)
+      .attr("stroke", "dimgray")
+      .attr("stroke-width", 50)
+      .attr("stroke-linecap", "round");
+
+    // House 1
+    const house1 = svg.append("g")
+      .attr("transform", "translate(120, 200)");
+
+    house1.append("rect")
+      .attr("x", 0)
+      .attr("y", 60)
+      .attr("width", 140)
+      .attr("height", 110)
+      .attr("fill", "lightyellow")
+      .attr("stroke", "#333")
+      .attr("stroke-width", 2);
+
+    // Door
+    const door1 = house1.append("rect")
+      .attr("x", 50)
+      .attr("y", 120)
+      .attr("width", 40)
+      .attr("height", 50)
+      .attr("fill", "orange")
+      .attr("stroke", "#333")
+      .attr("stroke-width", 2)
+      .style("cursor", "pointer");
+
+    house1.append("circle")
+      .attr("cx", 70)
+      .attr("cy", 90)
+      .attr("r", 20)
+      .attr("fill", "steelblue")
+      .attr("stroke", "#333")
+      .attr("stroke-width", 2);
+
+    // Door text
+    const text1 = house1.append("text")
+      .attr("x", 70)
+      .attr("y", 110)
+      .attr("text-anchor", "middle")
+      .attr("fill", "#333")
+      .attr("font-size", 30)
+      .attr("font-weight", "bold")
+      .style("opacity", 0)
+      .text("Come in");
+
+    door1
+      .on("mouseover", () => text1.style("opacity", 1))
+      .on("mouseout", () => text1.style("opacity", 0));
+
+    house1.append("polygon")
+      .attr("points", "0,60 70,0 140,60")
+      .attr("fill", "green")
+      .attr("stroke", "#333")
+      .attr("stroke-width", 2);
+
+    // House 2
+    const house2 = svg.append("g")
+      .attr("transform", "translate(500, 200)");
+
+    house2.append("rect")
+      .attr("x", 0)
+      .attr("y", 60)
+      .attr("width", 140)
+      .attr("height", 110)
+      .attr("fill", "tan")
+      .attr("stroke", "#333")
+      .attr("stroke-width", 2);
+
+    // Door
+    const door2 = house2.append("rect")
+      .attr("x", 50)
+      .attr("y", 120)
+      .attr("width", 40)
+      .attr("height", 50)
+      .attr("fill", "firebrick")
+      .attr("stroke", "#333")
+      .attr("stroke-width", 2)
+      .style("cursor", "pointer");
+
+    house2.append("circle")
+      .attr("cx", 70)
+      .attr("cy", 90)
+      .attr("r", 20)
+      .attr("fill", "steelblue")
+      .attr("stroke", "#333")
+      .attr("stroke-width", 2);
+
+    // Door text
+    const text2 = house2.append("text")
+      .attr("x", 70)
+      .attr("y", 110)
+      .attr("text-anchor", "middle")
+      .attr("fill", "#333")
+      .attr("font-size", 50)
+      .attr("font-weight", "bold")
+      .style("opacity", 0)
+      .text("Go away!");
+
+    door2
+      .on("mouseover", () => text2.style("opacity", 1))
+      .on("mouseout", () => text2.style("opacity", 0));
+
+    house2.append("polygon")
+      .attr("points", "0,60 70,0 140,60")
+      .attr("fill", "red")
+      .attr("stroke", "#333")
+      .attr("stroke-width", 2);
+
+  svg.append("path")
+    .attr("d", `
+      M 0 120
+      C 120 20, 220 220, 320 120
+      S 520 220, 620 120
+      S 820 20, 920 120
+    `)
+    .attr("fill", "none")
+    .attr("stroke", "purple")
+    .attr("stroke-width", 4);
+
+
+  </script>
+</body>
+</html>
