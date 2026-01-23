@@ -1,13 +1,111 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 1 - Hello World: GitHub and D3</title>
+
+  <!-- D3 Library -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 40px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Hello World: D3 Graphics</h1>
+<p>An abstract, data-driven composition using D3 primitives.</p>
 
 <script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
+  const width = 700;
+  const height = 450;
+
+  const svg = d3.select("body")
+    .append("svg")
+    .attr("width", width)
+    .attr("height", height)
+    .style("background", "#ffffff")
+    .style("border", "1px solid #ccc");
+
+  /* ---------------------------
+     RECTANGLES (data-driven)
+  ----------------------------*/
+  const rectangles = [
+    { x: 50, y: 60, w: 120, h: 80, color: "steelblue" },
+    { x: 90, y: 160, w: 80, h: 120, color: "cornflowerblue" }
+  ];
+
+  svg.selectAll("rect")
+    .data(rectangles)
+    .enter()
+    .append("rect")
+    .attr("x", d => d.x)
+    .attr("y", d => d.y)
+    .attr("width", d => d.w)
+    .attr("height", d => d.h)
+    .attr("fill", d => d.color)
+    .on("mouseover", function () {
+      d3.select(this).attr("fill", "orange");
+    })
+    .on("mouseout", function (event, d) {
+      d3.select(this).attr("fill", d.color);
+    });
+
+  /* ---------------------------
+     CIRCLES (animated)
+  ----------------------------*/
+  svg.append("circle")
+    .attr("cx", 300)
+    .attr("cy", 120)
+    .attr("r", 30)
+    .attr("fill", "tomato")
+    .transition()
+    .duration(1200)
+    .attr("r", 55);
+
+  /* ---------------------------
+     LINE
+  ----------------------------*/
+  svg.append("line")
+    .attr("x1", 420)
+    .attr("y1", 70)
+    .attr("x2", 600)
+    .attr("y2", 200)
+    .attr("stroke", "seagreen")
+    .attr("stroke-width", 4);
+
+  /* ---------------------------
+     POLYGON (triangle)
+  ----------------------------*/
+  svg.append("polygon")
+    .attr("points", "250,280 200,360 300,360")
+    .attr("fill", "purple")
+    .on("mouseover", function () {
+      d3.select(this)
+        .transition()
+        .duration(300)
+        .attr("fill", "mediumorchid");
+    })
+    .on("mouseout", function () {
+      d3.select(this)
+        .transition()
+        .duration(300)
+        .attr("fill", "purple");
+    });
+
 </script>
+
+</body>
+</html>
