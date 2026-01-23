@@ -1,13 +1,143 @@
 <!DOCTYPE html>
 <div id="container"></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<!-- <script type="module"> -->
 
 <script>
   console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
+
+  //defining the dimetions, chose this arbitrarily, which in retrospect i should have chose something easier to do math on
+  const width = 700;
+  const height = 700; 
+
+  const frame = d3.select("#container")
+  .append("svg")
+  .attr("width", width)
+  .attr("height", height);
+
+  frame.append("rect")
+  .attr('x', 0)
+  .attr('y', 0)
+  .attr("width", width)
+  .attr("height", height)
+  .attr("fill", "lightgreen");
+
+  // head
+  frame.append("path")
+  .attr("d", "M 100 700 L 100 300 Q 100 100, 300 100 L 400 100 Q 600 100, 600 300 L 600 700 Z")
+  .attr("fill", "green");
+  
+  // inside of mouth
+  frame.append("path")
+  .attr("d", "M 200 450 A 100 65 0 0 0 500 450")
+  .attr("fill", "darkred");
+
+  // teeth (top row only)
+  for (let i = 0; i < 6; i++) {
+    frame.append("rect")
+    .attr('x', 205 + i * 50)
+    .attr("y", 447)
+    .attr("width", 40)
+    .attr("height", 45)
+    .attr("fill", "white")
+    .attr("stroke", "black")
+    .attr("stroke-width", 3);
+  }
+
+  // chin
+  frame.append("path")
+  .attr("d", "M 250 600 Q 270 680, 350 620 Q 430 680, 450 600")
+  .attr("stroke", "black")
+  .attr("stroke-width", 5)
+  .attr("fill", "transparent");
+
+  // eye brows 
+  frame.append("path")
+  .attr("d", "M 80 200 Q 100 100, 230 180")
+  .attr("fill", "transparent")
+  .attr("stroke", "black")
+  .attr("stroke-width", 10);
+
+  frame.append("line")
+  .attr("x1", 470)
+  .attr("y1", 170)
+  .attr("x2", 620)
+  .attr("y2", 200)
+  .attr("stroke", "black")
+  .attr("stroke-width", 10);
+
+  // top lip
+  frame.append("path")
+  .attr("d", "M 200 450 L 540 450 L 540 430 Q 540 410, 520 410 L 180 410 Q 160 410, 160 430 L 160 450 Z")
+  .attr("fill", "red");
+
+  // bottom lip
+  const bottomLip = frame.append("path")
+  .attr("fill", "transparent")
+  .attr("stroke-width", 40)
+  .attr("stroke", "red");
+  
+  let direction = 1; // pos means closing neg means closing
+  let speed = 1;
+  let curve = 600; // y val (all the way open)
+
+  // move bottom lip
+  function munch() {
+    curve += speed * direction;
+
+    if (curve > 600 || curve < 560) {
+      direction *= -1; // flippy
+    }
+
+    bottomLip.attr("d", `M ${200 - 20} 450 C ${200 - 20} ${curve}, ${500 + 20} ${curve}, ${500 + 20} 450`);
+
+    requestAnimationFrame(munch);
+  };
+
+  munch();
+
+  // eye functionality
+  eye_radius = 50
+  const eye1_center = [180, 250]
+  const eye1 = frame.append("circle").attr("cx", eye1_center[0]).attr("cy", eye1_center[1]).attr("r", eye_radius).attr("fill", "white")
+  const eye2_center = [520, 250]
+  const eye2 = frame.append("circle").attr("cx", eye2_center[0]).attr("cy", eye2_center[1]).attr("r", eye_radius).attr("fill", "white")
+
+  puple_radius = 20
+  const puple1_center = [180, 250]
+  const puple1 = frame.append("circle").attr("cx", puple1_center[0]).attr("cy", puple1_center[1]).attr("r", puple_radius).attr("fill", "black")
+  const puple2_center = [520, 250]
+  const puple2 = frame.append("circle").attr("cx", puple2_center[0]).attr("cy", puple2_center[1]).attr("r", puple_radius).attr("fill", "black")
+  
+  // moving the eyes
+  frame.on("mousemove", function(event) {
+    const [x,y] = d3.pointer(event);
+    const max_puple_move = eye_radius - puple_radius
+
+    // x and y vals in an arr
+    puple1_distancesFromCenter = [x - puple1_center[0], y - puple1_center[1]]
+    puple2_distancesFromCenter = [x - puple2_center[0], y - puple2_center[1]]
+
+    // total distance traveled
+    puple1_distanceToTravel = Math.sqrt((x - eye1_center[0]) ** 2 + (y - eye1_center[1]) ** 2);
+    puple2_distanceToTravel = Math.sqrt((x - eye2_center[0]) ** 2 + (y - eye2_center[1]) ** 2);
+  
+    // find the angle of puple relitive to eye ball
+    puple1_angle = Math.atan2(puple1_distancesFromCenter[1], puple1_distancesFromCenter[0])
+    puple2_angle = Math.atan2(puple2_distancesFromCenter[1], puple2_distancesFromCenter[0])
+
+    // find the max values (sign values make min misbehave)
+    const puple1_moveDistance = Math.min(puple1_distanceToTravel * .25, max_puple_move);
+    const puple2_moveDistance = Math.min(puple2_distanceToTravel * .25, max_puple_move);
+  
+    // set the values and bound it to the repective eyeball bounds
+    puple1_x = eye1_center[0] + Math.cos(puple1_angle) * puple1_moveDistance;
+    puple1_y = eye1_center[1] + Math.sin(puple1_angle) * puple1_moveDistance;
+    puple2_x = eye2_center[0] + Math.cos(puple2_angle) * puple2_moveDistance;
+    puple2_y = eye2_center[1] + Math.sin(puple2_angle) * puple2_moveDistance;
+
+    puple1.attr("cx", puple1_x).attr("cy", puple1_y);
+    puple2.attr("cx", puple2_x).attr("cy", puple2_y);
+  }) 
+  
 </script>
