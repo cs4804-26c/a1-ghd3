@@ -17,9 +17,9 @@ For this assignment, I made a D3.js visualization using four types of SVG graphi
 - **Lines** : Red, darkblue, and green connecting shapes across the canvas
 - **Polygons** : Gold triangle and dodgerblue diamond
 - **Paths** : 
-  - A curve (wave shape) in crimson
-  - A star shape using line commands in hotpink
-  - An arc in dark violet
+  - A curve (wave shape)
+  - A star shape 
+  - An arc
 
 I chose colors that I believed looked the most interesting and matched each other nicely.
 
