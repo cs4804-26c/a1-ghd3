@@ -142,7 +142,7 @@
       });
 
     // hover interactivity for lines 
-    svg.selectAll("line")
+    svg.selectAll("line, path[stroke]:not([fill]):not([fill='none']) ~ path, path[fill='none'][stroke]")
       .on("mouseover", function() {
         d3.select(this).attr("opacity", 0.7);
       })
@@ -161,7 +161,7 @@
       });
 
     // click interactivity (for lines)
-    svg.selectAll("line")
+    svg.selectAll("line, path[stroke][fill='none']")
       .style("cursor", "pointer")
       .on("click", function() {
         var randomColor = colors[Math.floor(Math.random() * colors.length)];
