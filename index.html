@@ -1,13 +1,25 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
-
-<script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
-</script>
+<html>
+  <body>
+    <div id='container'></div>
+    <script src='https://cdn.jsdelivr.net/npm/d3@7'></script>
+    <script>
+      console.log(d3); // test if d3 is loaded
+      const svgContainerThingy = d3.create('svg').attr('viewBox', [0, 0, 500, 500]).attr('width', 500).attr('height', 500);
+      svgContainerThingy.append('rect').attr('x', '400').attr('y', '200').attr('width', 60).attr('height', 300).style('fill', 'blue');
+      svgContainerThingy.append('circle').attr('cx', '100').attr('cy', '300').attr('r', 88).style('fill', 'green');
+      svgContainerThingy.append('line').attr('x1', 250).attr('x2', 500).attr('y1', 110).attr('y2', 150).style('stroke', 'red').style('stroke-width', 10)
+      svgContainerThingy.append('polygon').attr('points', '100,100 200,100 300,300').style('fill', 'yellow');
+      svgContainerThingy.append('circle').attr('cx', '360').attr('cy', '410').attr('r', 30).style('fill', 'yellow');
+      svgContainerThingy.append('circle').attr('cx', '350').attr('cy', '400').attr('r', 5).style('fill', 'black');
+      svgContainerThingy.append('circle').attr('cx', '370').attr('cy', '400').attr('r', 5).style('fill', 'black');
+      svgContainerThingy.append('polygon').attr('points', '350,420 355,425 360,425 365,425 370,420').style('fill', 'black');
+      d3.select('#container').append(() => svgContainerThingy.node())
+  </script>
+  <p> Sources Used: </p>
+  <a href='https://observablehq.com/@harrylove/draw-a-circle-with-d3'> https://observablehq.com/@harrylove/draw-a-circle-with-d3 </a> <br>
+  <a href='https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Basic_shapes'>https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Basic_shapes </a> <br>
+  <a href='https://d3-graph-gallery.com/graph/shape.html#myline'>https://d3-graph-gallery.com/graph/shape.html#myline </a> <br>
+  <a href='https://using-d3js.com/05_09_polygons.html'>https://using-d3js.com/05_09_polygons.html </a> <br>
+  </body>
+</html>
