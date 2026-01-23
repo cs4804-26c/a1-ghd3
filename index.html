@@ -1,13 +1,98 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>A1</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+</head>
 
-<script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
-</script>
+
+<body>
+
+    <script>
+
+        const svg = d3.select('body')
+            .append('svg')
+            .attr('width', '800px')
+            .attr('height', '600px')
+            .style('background', 'lightblue')
+
+        const rect = svg.append('rect')
+            .attr('y', 400)
+            .attr('width', 400)
+            .attr('height', 50)
+            .attr('fill', 'green')
+
+        svg.append('text')
+            .attr('x', '300')
+            .attr('y', '50')
+            .text("Click on the diagnal line to move circle to where you want")
+
+        const line = {
+            x1: 299,
+            y1: 202,
+            x2: 800,
+            y2: 400
+        }
+
+        svg.append('line')
+            .attr('x1', line.x1)
+            .attr('y1', line.y1)
+            .attr('x2', line.x2)
+            .attr('y2', line.y2)
+            .attr('stroke', 'black')
+            .attr('stroke-width', 5)
+
+
+        svg.on('click', function (event){
+            const[px, py] = d3.pointer(event)
+
+            const projected = projectPointToLine(
+                px, py, line.x1, line.y1, line.x2, line.y2
+            )
+
+            circle
+                .interrupt()
+                .transition()
+                .duration(1000)
+                .attr('cx', projected.x)
+                .attr('cy', projected.y)
+
+        })
+
+        function projectPointToLine(px, py, x1, y1, x2, y2){
+            const dx = x2 - x1
+            const dy = y2 - y1
+
+            const lengthSquared = dx * dx + dy * dy
+
+            let t = ((px - x1) * dx + (py - y1) * dy) / lengthSquared
+
+            t = Math.max(0, Math.min(1, t))
+
+            return{
+                x: x1 + t * dx,
+                y: y1 + t * dy,
+            }
+        }
+
+        const circle = svg.append('circle')
+            .attr('cx', 100)
+            .attr('cy', 100)
+            .attr('r', 75)
+            .attr('fill', 'blue')
+
+        const polyPoints = [
+                [200, 250],
+                [300, 350],
+                [200, 400],
+                [100, 350]]
+
+        svg.append('polygon')
+            .attr('points', polyPoints)
+            .attr('fill', 'teal')
+
+    </script>
+
+</body>
+</html>
