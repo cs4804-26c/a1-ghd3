@@ -19,7 +19,7 @@
 <body>
   <h1>A1: Rohit's D3.js Shapes</h1>
   <p style="background: #f5f5f5; padding: 10px 15px; border-left: 4px solid steelblue; max-width: 568px; margin-bottom: 20px;">
-    <strong>Interactivity:</strong> Hover on a shape to highlight it, then you can click on it and it'll chagne colors.
+    <strong>Interactivity:</strong> Hover on a shape to highlight it, then you can click on it and it'll change colors.
   </p>
   <div id="container"></div>
 
@@ -126,8 +126,8 @@
       .attr("stroke", "darkviolet")
       .attr("stroke-width", 4);
 
-    // hover interactivity
-    svg.selectAll("circle, rect, polygon, path")
+    // hover interactivity for filled shapes
+    svg.selectAll("circle, rect, polygon")
       .on("mouseover", function() {
         d3.select(this)
           .attr("opacity", 0.7)
@@ -141,7 +141,16 @@
           .attr("stroke-width", null);
       });
 
-    // click interactivity for changing a shape's color
+    // hover interactivity for lines 
+    svg.selectAll("line")
+      .on("mouseover", function() {
+        d3.select(this).attr("opacity", 0.7);
+      })
+      .on("mouseout", function() {
+        d3.select(this).attr("opacity", 1);
+      });
+
+    // click interactivity 
     var colors = ["tomato", "steelblue", "gold", "mediumseagreen", "purple", "coral", "teal", "hotpink"];
     
     svg.selectAll("circle, rect, polygon")
@@ -149,6 +158,14 @@
       .on("click", function() {
         var randomColor = colors[Math.floor(Math.random() * colors.length)];
         d3.select(this).attr("fill", randomColor);
+      });
+
+    // click interactivity (for lines)
+    svg.selectAll("line")
+      .style("cursor", "pointer")
+      .on("click", function() {
+        var randomColor = colors[Math.floor(Math.random() * colors.length)];
+        d3.select(this).attr("stroke", randomColor);
       });
 
     console.log("D3 loaded:", d3.version);
