@@ -93,7 +93,7 @@ This project is an interactive visualization created using D3.js that demonstrat
 ![Whole picture screenshot](wholeScreenshot.png)
 ![Sun screenshot](sunScreenshot.png)
 
-## Link: http://cdes404.github.io/01-ghd3/index.html
+## Link: https://cdes404.github.io/a1-ghd3/
 
 ## Technical Achievements
 
