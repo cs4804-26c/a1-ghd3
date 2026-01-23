@@ -12,7 +12,7 @@ Features:
 - Rectangles: Teeth
 - Paths: Head, mouth, lips, chin, eyebrows
 
-Live Demo: 
+Live Demo: https://gabrielolafs.github.io/a1-ghd3/
 
 Technical Achievements:
 - Animated the mouth action
