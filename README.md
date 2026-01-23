@@ -44,3 +44,9 @@ I chose colors that I believed looked the most interesting and matched each othe
 5. **Click Interaction**: Clicking any filled shape changes it to a random color, so users have the ability to somewhat customize the layout and aesthetic while also having some level of gamified interactivity (since it's random).
 
 **AI Usage**: Chatgpt 4o (free) was used to give me instructions on how to format this README, specifically things like bolded lettering and headers.
+
+## Screenshots
+
+![Visualization Screenshot 1](Screenshot%202026-01-23%20130932.png)
+
+![Visualization Screenshot 2](Screenshot%202026-01-23%20131006.png)
