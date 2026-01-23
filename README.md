@@ -1,87 +1,46 @@
 Assignment 1 - Hello World: GitHub and d3  
 ===
 
-This is a starting project to make sure you can write and host a webpage that generates graphics using d3. 
+Link to gh-pages site: https://hsmith1212.github.io/a1-ghd3/ 
 
-The primary goal is to be able to generate graphics primitives (circles, rectangles, lines, polygons) at different locations on the screen with different colors. 
+My Visualization
+==
+For this assignment, I created a visualization including a stoplight and car. The stoplight is made of a rectangle, three circles, and a line. The car is a piece of clipart I found online and cited below. Additionally, I put two tire images over the car, also cited below. An image of the visualization before any interaction is below.
 
-The secondary goals are to 1) introduce you to coding on GitHub, including creating a gh-pages branch to host your visualizations, and 2) teach you how to host your web-based visualizations on a web-server, which opens up a world of possibilities.
+<img width="1341" height="862" alt="image" src="https://github.com/user-attachments/assets/63d4707f-d8a0-465f-9d6e-39a874bcfd6d" />
 
-You may write everything from scratch, or start with demo programs from books or the web. 
-If you do start with code that you found on any project, you **must identify** the source of the code in your README and, most importantly, make non-trivial changes to the code to make it your own so you really learn what you're doing.
-For AI-generated code, please see the policy in the syllabus.
+The visualization responds to user interaction as well. Any of the three stoplights can be clicked, and in response, a word next to each of the stoplights will appear: "Go!" when green is clicked, "Slow Down!" when yellow is clicked, and "Stop!" when red is clicked. At the same time, the rotation speed of the tires will change if the clicked light is different than the previously clicked one. Hitting red will stop any rotation, hitting yellow will set them to a slow rotation, and hitting green will set them to a steady rotation. A video of this animation is below.
 
-For example, you could download one of the d3.js examples, read it through so you understand what it's doing, and then change the appearance of the graphical output to use different color schemes, different primitive shapes, different layouts of the primitives, and so on.
+https://github.com/user-attachments/assets/8479501a-43d0-457c-a119-7d54c4df86d8
 
-Resources
----
+Technical Achievements
+=
 
-If you need a JavaScript/HTML/CSS refresher, see [JavaScript Codeacademy](https://www.codecademy.com/en/tracks/javascript) or find one of your choosing on the web.
+My biggest technial achievement included my use of animation in my visualization. I had to do research into how to keep the animation constantly running, not just call transform one time on the tires. My tires are constantly being animated using the timer function from d3. I learned how to change the speed of this animation using event listeners on the stoplights. 
+Another technical achievement of mine is my use of an array to create the circles of the stoplight. Rather than manually creating three different circles, I made an array of circles and joins to create all three circles in one section of my code.
 
-If you need a Git/GitHub refreseher, some possible resources include [Getting Started with GitHub](https://help.github.com/categories/bootcamp/), the [GitHub Guides](https://guides.github.com/) (especially the ones on Hello World, and Understanding the GitHub Flow, and Forking Projects), and [CodeSchool's Try Git Course](https://www.codeschool.com/courses/try-git).
+Design Achievements
+=
 
-Requirements
----
+1. Created a recognizeable stop light out of simple shapes
+2. Used overlapping clipart images to make it look like the wheels of the tire rotate
+3. The stoplight is interactive, causing text to appear and a change in the rotation of the wheels depending on which is clicked
+4. The tires turn as in the direction of the stoplight, appearing like the car's driving is reacting directly to the stoplight
 
-1. Your project should contain at least four kinds of graphics primitives (circles, rectangles, lines, polygons) in different colors. 
-2. Your document should identify the sources of the code if you start with code that you found. 
-3. Your code should be forked from the GitHub repo and linked using GitHub pages. See the "GitHub Details" section below for detailed instructions on how to do this.
+Sources for Coding Assistance
+=
+* https://observablehq.com/@nyuvis/d3-introduction
+  * This was the first source I consulted, and where I was inspired to do the array of circles. I used the code here to learn how to display an array of svg shapes. I edited the code to be three circles vertically stacked, with different colors, to repersent a traffic light.
+* https://www.w3schools.com/js/js_arrays.asp 
+  * The first source did not describe how to actually make an array in JavaScript, so I learned how to here.
+* [https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/circle](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference)
+  * I used the elements and attributes lists in this documentation to create each of my svg elements: circles, a rectangle, a line, and images. I also used it to learn the transform attribute and rotate my tires. 
+* https://d3js.org/d3-selection/events and https://d3js.org/d3-timer
+  * I used this d3 documentation to create my animation.
+* https://github.com/mrdbourke/pytorch-deep-learning/discussions/530
+  * This showed me how to get my images I uploaded to GitHub into my actual code. 
 
-GitHub Details
----
-
-- Fork the GitHub Repository for Assignment 1. You now have a copy associated with your username.
-- Make changes to index.html to fulfill the project requirements. 
-- Make sure your "main" branch matches your "gh-pages" branch. See the GitHub Guides referenced above if you need help on making branches match. Spend some time learning this if you're new!
-- Edit the README.md with a link to your gh-pages site "http://YourUsernameGoesHere.github.io/01-ghd3/index.html".
-
-Submission Details
----
-- To submit, make a [Pull Request](https://help.github.com/articles/using-pull-requests/) on the original repository.
-- Note: name your pull request using the following scheme: 
-```
-a1-your Gh username-your first name-your lastname
-
-```
-
-Vis Details
----
-
-For this project you should use d3.js. Later projects will use other tools (e.g. Python libraries), but d3 is the industry standard for now.
-You can learn from examples on the [d3.js](http://d3js.org) site or start from scratch.
-
-See the [Using d3js](https://github.com/mbostock/d3/wiki#using) documentation for how to run your own local server.
-
-Creative solutions are welcome! In the past I've seen recreations of paintings, interactives, and more.
-
-Please go beyond the minimum requirements of this project-- we've made it SUPER basic so you can explore, or fill in any gaps in your understanding of web coding.
-Experiment with other aspects of the [d3 API](https://github.com/mbostock/d3/wiki/API-Reference) and [d3 Tutorials](https://github.com/mbostock/d3/wiki/Tutorials). 
-Try making the elements interactive, for example, or animate them.
-
-Grading
----
-
-Grades are on a 120 point scale. 
-96 points will be graded for functionality: the program does what the assignment requests with an informative README. 
-
-We will use Google Chrome to view submissions. 
-Be sure to test your code there.
-
-Below are some, but not necessarily all, of the key points we will consider during grading:
-
-- Circles and Rectangles  
-- Lines  
-- Paths  
-- Different colors  
-- README Quality
-    - A description of what you have created. 1-2 screenshots are recommended for the README.  
-    - A working link to the hosted files (usually the gh-pages 'live' url)  
-    - Section for Technical and Design Achievements
-
-Technical Achievement Desription -- 12  
-Design Achievement Description -- 12
-
-Remember, it is up to *you* to define what constitutes a technical and design achievements.
-Be ambitious as these are designed to allow you to shape your learning.
-These are the only way to move from B to A territory.
-
+Image Sources
+=
+* Car: https://www.freepik.com/free-vector/red-sedan-car-cartoon-style-isolated-white-background_18212304.htm#fromView=keyword&page=1&position=1&uuid=dda10481-31f4-44ff-a5d7-3de7ad8ffda7&query=Simple+car+clipart
+* Tire: https://creazilla.com/media/clipart/23311/simple-car-wheel-tire-side-view 
