@@ -37,3 +37,8 @@ Future Work:
 1. Scoring System
 2. User settings page
 3. Game end screen and restart
+
+Sources: 
+1. d3 timer: https://d3js.org/d3-timer
+2. grid elements: https://cagrimmett-jekyll.s3.amazonaws.com/til/2016/08/17/d3-lets-make-a-grid.html
+3. Many elements from prior projects, such as from this repo: https://github.com/Ayushk2023/a4-ayushkulkarni
