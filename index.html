@@ -3,11 +3,63 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script type="module">
 
-<script>
   console.log(d3); // test if d3 is loaded
   // Add an SVG
+  var svg = d3.select("body")
+    .append("svg")
+    .attr("width", 1000)
+    .attr("height", 600)
+    .style('background-color', '#263452');
+  
   // Add Rectangles
+  // Create the night sky's horizon
+  svg.append("rect")
+    .attr("x", 0)
+    .attr("y", 500)
+    .attr("width", 1000)
+    .attr("height", 100)
+    .attr("fill", "#3a6730");
+  
   // Add Circles
+  // Create the moon
+  svg.append("circle")
+    .attr("cx", 850)
+    .attr("cy", 90)
+    .attr("r", 50)
+    .attr("fill", "#8c948a");
+
+  // Create 100 stars with radii between 1 and 3
+  for (let i = 0; i < 100; i++) {
+    svg.append("circle")
+      .attr("cx", Math.random() * 1000)
+      .attr("cy", Math.random() * 500)
+      .attr("r", Math.random() * 2 + 1)
+      .attr("fill", "white");
+}
+  
   // Add Lines
+  // Create a shooting star's path
+  svg.append("line")
+    .attr("x1", 5)
+    .attr("y1", 5)
+    .attr("x2", 300)
+    .attr("y2", 150)
+    .attr("stroke-width", 2)
+    .attr("stroke", "white");
+  
   // Add Polygons
+  // Create a shooting star
+  svg.append("polygon")
+    .attr("points", "300,135 305,145 315,145 307,152 310,165 300,158 290,165 293,152 285,145 295,145")
+    .attr("stroke", "gold")
+    .attr("fill", "#e5cf3d");
+
+  // Paths
+  // Create a mountain
+  svg.append("path")
+    .attr("d", "M600 500 L650 420 L700 420 L800 360 L900 440 L1000 370 L1000 500 Z")
+    .attr("stroke-width", 2)
+    .attr("stroke", "gray")
+    .attr("fill", "#cecbb9");
+  
 </script>
