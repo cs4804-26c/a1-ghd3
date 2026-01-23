@@ -12,10 +12,10 @@ For this assignment, I made a D3.js visualization using four types of SVG graphi
 
 ## Shapes Used
 
-- **Circles** : Steelblue, coral, and mediumseagreen
+- **Circles** : Blue, coral, and sea green
 - **Rectangles** : Purple, orange, and teal  
-- **Lines** : Red, darkblue, and green connecting shapes across the canvas
-- **Polygons** : Gold triangle and dodgerblue diamond
+- **Lines** : Red, dark blue, and green connecting shapes across the canvas
+- **Polygons** : Gold triangle, and blue diamond
 - **Paths** : 
   - A curve (wave shape)
   - A star shape 
