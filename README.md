@@ -11,12 +11,15 @@ https://witchystar.github.io/a1-witchystar-shaniya-khatua/index.html
 Technical Achievement
 ---
 
-- IDK
+- Used D3.js to generate SVG elements programmatically
+- Implemented hover interactions on shapes
+- Animated transitions using D3's transition API
 
 Design Achievement
 ---
 
-- IDK
+- Designed an abstract composition inspired by modern art
+- Used a cohesive color palette and balanced layout
 
 Source
 ---
