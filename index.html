@@ -1,13 +1,201 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<head>
+  <meta charset="UTF-8">
+  <meta name = "viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS 4804 Assignment 1</title>
+</head>
+<body>
+  <h1>CS 4804 Assignment 1</h1>
 
-<script>
-  console.log(d3); // test if d3 is loaded
+  <div id = "container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script>
+    console.log(d3); // test if d3 is loaded
   // Add an SVG
-  // Add Rectangles
+    const width = 800;
+    const height = 600;
+
+    const svg = d3.select("#container")
+      .append("svg")
+      .attr("width", width)
+      .attr("height", height)
+      .style("background-color", "#ffffff")
+      .style("border", "2px solid #333");
+
+    function regularPolygon(centerX, centerY, radius, sides) {
+      let points = [];
+      for (let i = 0; i < sides; i++) {
+        const angle = (Math.PI * 2 * i) / sides - Math.PI / 2;
+        const x = centerX + radius * Math.cos(angle);
+        const y = centerY + radius * Math.sin(angle);
+        points.push(`${x},${y}`);
+      }
+      return points.join(" ");
+    }
+
+
+   // Add Rectangles
+  svg.append("rect")
+    .attr("x", 50)
+    .attr("y", 50)
+    .attr("width", 100)
+    .attr("height", 80)
+    .attr("fill", "#e0f2ff");
+  svg.append("rect")
+            .attr("x", 200)
+            .attr("y", 50)
+            .attr("width", 130)
+            .attr("height", 75)
+            .attr("fill", "#ffe2fa")
+            .attr("stroke", "#640e0e")      
+            .attr("stroke-width", 2);
+
   // Add Circles
+  svg.append("circle")
+    .attr("cx", 100)         
+    .attr("cy", 250)         
+    .attr("r", 40)           
+    .attr("fill", "#ebdbff")
+    .on("mouseover", function(){
+      d3.select(this)
+      .transition()
+      .duration(300)
+      .attr("fill", "#ffe7a4")
+      .attr("r", 50);
+    })
+    .on("mouseout", function(){
+      d3.select(this)
+      .transition()
+      .duration(300)
+      .attr("fill", "#ebdbff")
+      .attr("r", 40);
+    })
+
+  svg.append("circle")
+    .attr("cx", 200)         
+    .attr("cy", 250)         
+    .attr("r", 40)           
+    .attr("fill", "#a568f0")
+    .on("mouseover", function(){
+      d3.select(this)
+      .transition()
+      .duration(300)
+      .attr("fill", "#27401e")
+      .attr("r", 50);
+    })
+    .on("mouseout", function(){
+      d3.select(this)
+      .transition()
+      .duration(300)
+      .attr("fill", "#a568f0")
+      .attr("r", 40);
+    })
+  
+  svg.append("circle")
+    .attr("cx", 300)         
+    .attr("cy", 250)         
+    .attr("r", 40)           
+    .attr("fill", "#320568")
+    .on("mouseover", function(){
+      d3.select(this)
+      .transition()
+      .duration(300)
+      .attr("fill", "#65516c")
+      .attr("r", 50);
+    })
+    .on("mouseout", function(){
+      d3.select(this)
+      .transition()
+      .duration(300)
+      .attr("fill", "#320568")
+      .attr("r", 40);
+    })
+
   // Add Lines
+  svg.append("line")
+    .attr("x1", 50)          
+    .attr("y1", 400)         
+    .attr("x2", 250)         
+    .attr("y2", 450)         
+    .attr("stroke", "#232b63")
+    .attr("stroke-width", 3);
+  
+  svg.append("line")
+    .attr("x1", 300)        
+    .attr("y1", 450)        
+    .attr("x2", 500)         
+    .attr("y2", 400)         
+    .attr("stroke", "#232b63")
+    .attr("stroke-width", 3);
+  
+  svg.append("line")
+    .attr("x1", 600)         
+    .attr("y1", 300)         
+    .attr("x2", 700)         
+    .attr("y2", 500)         
+    .attr("stroke", "#232b63")
+    .attr("stroke-width", 3);
+
   // Add Polygons
-</script>
+  let rotation = 0;
+
+  svg.append("polygon")
+    .attr("points", "500,50 550,150 450,150")
+    .attr("fill", "#e0ff95")
+    .attr("stroke", "#5d8300")
+    .attr("stroke-width", 2)
+    .style("cursor", "pointer")
+    .on("click", function(){
+      rotation += 350;
+      d3.select(this)
+        .transition()
+        .duration(1000)
+        .ease(d3.easeCubicInOut)
+        .attr("transform", `rotate(${rotation}, 500, 100)`);
+    });
+
+  svg.append("polygon")
+    .attr("points", "600,200 640,180 680,200 680,240 640,260 600,240")
+    .attr("fill", "#73b1ff")
+    .attr("stroke", "#bbd9ff")
+    .attr("stroke-width", 2)
+    .style("cursor", "pointer")
+    .on("click", function(){
+      rotation += 350;
+      d3.select(this)
+        .transition()
+        .duration(1000)
+        .ease(d3.easeCubicInOut)
+        .attr("transform", `rotate(${rotation}, 640, 220)`);
+    });
+
+  svg.append("polygon")
+    .attr("points", regularPolygon(650, 100, 50, 5))
+    .attr("fill", "#ff009b")
+    .style("cursor", "pointer")
+    .on("click", function(){
+      rotation += 350;
+      d3.select(this)
+        .transition()
+        .duration(1000)
+        .ease(d3.easeCubicInOut)
+        .attr("transform", `rotate(${rotation}, 650, 100)`);
+    });
+
+  svg.append("polygon")
+    .attr("points", regularPolygon(500, 250, 50, 8))
+    .attr("fill", "#ffe7a4")
+    .style("cursor", "pointer")
+    .on("click", function(){
+      rotation += 350;
+      d3.select(this)
+        .transition()
+        .duration(1000)
+        .ease(d3.easeCubicInOut)
+        .attr("transform", `rotate(${rotation}, 500, 250)`);
+    });
+
+  </script>
+</body>
+</html>
+
