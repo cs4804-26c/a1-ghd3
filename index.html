@@ -1,13 +1,172 @@
 <!DOCTYPE html>
-<div id="container"></div>
+<div id="container">
+</div>
+
+<div id="controls">
+  <div>
+    <label>Flower 1 Height</label>
+    <input type="range" min="-200" max="200" value="0" id="flower1Height"/>
+  </div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script type="module">
 
-<script>
   console.log(d3); // test if d3 is loaded
+
   // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
+  const svg = d3.create("svg")
+      .attr("width", 1000)
+      .attr("height", 600)
+
+  function renderSvg(){
+    /* ---- Add Rectangles ---- */
+
+    // Ground
+    svg.append("rect")
+      .attr("x", 0)
+      .attr("y", 400)
+      .attr("width", 1000)
+      .attr("height", 200)
+      .attr("fill", "#bbff99")
+    
+    // Sky
+    svg.append("rect")
+      .attr("x", 0)
+      .attr("y", 0)
+      .attr("width", 1000)
+      .attr("height", 400)
+      .attr("fill", "#aaccff")
+
+    const drawStem = (xPos, yPos, height) => {
+      svg.append("rect")
+        .attr("x", xPos)
+        .attr("y", yPos)
+        .attr("width", 30)
+        .attr("height", height)
+        .attr("fill", "#117711")
+        .attr("stroke", "#000000")
+    }
+
+    drawStem(200, 300 + flower1Height, 300 - flower1Height);
+    drawStem(500, 300, 300);
+    drawStem(800, 300, 300);
+
+      
+    // Add Circles
+
+    const drawPetals = (color, xPos, yPos) => {
+      svg.append("circle")
+        .attr("cx", xPos)
+        .attr("cy", yPos)
+        .attr("r", 30)
+        .attr("stroke", "#000000")
+        .attr("fill", color)
+    }
+
+    // petals for flower 1
+    for (let i = 0; i < 12; i++){
+      drawPetals("pink", 215 + 90*Math.cos(Math.PI*(i/6)), flower1Height - 60 + 300 + 90*Math.sin(Math.PI*(i/6)))
+    }
+
+    // petals for flower 2
+    for (let i = 0; i < 10; i++){
+      drawPetals("indigo", 515 + 95*Math.cos(Math.PI*(i/5)), 240 + 95*Math.sin(Math.PI*(i/5)))
+    }
+
+    // petals for flower 3
+    for (let i = 0; i < 16; i++){
+      drawPetals("#cc2222", 815 + 85*Math.cos(Math.PI*(i/8)), 240 + 85*Math.sin(Math.PI*(i/8)))
+    }
+
+
+    const drawSeeds = (color, xPos, yPos) => {
+      svg.append("circle")
+        .attr("cx", xPos)
+        .attr("cy", yPos)
+        .attr("r", 80)
+        .attr("stroke", "#000000")
+        .attr("fill", "#ddbb22")
+    }
+
+    drawSeeds("", 215, flower1Height - 60 + 300)
+    drawSeeds("", 515, 240)
+    drawSeeds("", 815, 240)
+
+
+    // Add Lines
+
+    const drawGrassBunch = (xStart, yStart) => {
+      const bladeCoords = [ 
+        {x: xStart - 40, y: yStart - 60},
+        {x: xStart, y: yStart - 90},
+        {x: xStart + 40, y: yStart - 60}
+      ]
+
+      bladeCoords.forEach((d) => {
+        svg.append("line")
+          .attr("x1", xStart)
+          .attr("y1", yStart)
+          .attr("x2", d.x)
+          .attr("y2", d.y)
+          .attr("stroke", "#117711")
+      })
+
+    }  
+
+    const grassCoords = [
+      {x: 50, y: 510},
+      {x: 100, y: 600},
+      {x: 250, y: 500},
+      {x: 320, y: 575},
+      {x: 410, y: 500},
+      {x: 465, y: 590},
+      {x: 560, y: 550},
+      {x: 610, y: 580},
+      {x: 670, y: 520},
+      {x: 715, y: 600},
+      {x: 850, y: 530},
+      {x: 925, y: 575},
+      {x: 960, y: 500}
+    ]
+
+    grassCoords.forEach((d) => {
+      drawGrassBunch(d.x, d.y)
+    })
+
+    // Add Polygons
+    
+    const drawRock = (xStart, yStart) => {
+      const rockCoords = [
+        {x: xStart, y: yStart},
+        {x: xStart + 30, y: yStart - 30},
+        {x: xStart + 50, y: yStart - 40},
+        {x: xStart + 70, y: yStart - 20},
+        {x: xStart + 60, y: yStart - 10},
+        {x: xStart + 45, y: yStart + 5}
+      ]
+
+      svg.append("polygon")
+        .attr("points", rockCoords.map(d => `${d.x},${d.y}`).join(" "))
+        .attr("fill", "#bbbbbb")
+        .attr("stroke", "#000000")
+        .attr("stroke-width", 2)
+    }
+
+    drawRock(125, 500)
+    drawRock(620, 600)
+    drawRock(875, 425)
+
+    container.append(svg.node());
+  }
+
+  let flower1Height = 0
+
+  document.getElementById("flower1Height").onchange = function() {
+    flower1Height = parseInt(this.value);
+    svg.remove();
+    renderSvg();
+  }
+
+  window.onload = renderSvg;
+
 </script>
