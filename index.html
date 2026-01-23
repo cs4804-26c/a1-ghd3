@@ -58,9 +58,11 @@
   .attr("stroke", "black")
   .attr("stroke-width", 10);
 
-  frame.append("path")
-  .attr("d", "M 470 180 Q 600 100, 620 200")
-  .attr("fill", "transparent")
+  frame.append("line")
+  .attr("x1", 470)
+  .attr("y1", 170)
+  .attr("x2", 620)
+  .attr("y2", 200)
   .attr("stroke", "black")
   .attr("stroke-width", 10);
 
@@ -120,6 +122,7 @@
     puple2_angle = Math.atan2(puple2_distance_from_center[1], puple2_distance_from_center[0])
 
     // set the values and bound it to the repective eyeball bounds
+    if (puple1_distance_)
     puple1_x = eye1_center[0] + Math.min(Math.cos(puple1_angle) * max_puple_move, Math.cos(puple1_angle) * puple1_distance_from_center[0] * .25)
     puple1_y = eye1_center[1] + Math.min(Math.sin(puple1_angle) * max_puple_move, Math.sin(puple1_angle) * puple1_distance_from_center[1] * .25)
 
