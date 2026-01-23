@@ -1,0 +1,17 @@
+{
+  "name": "a1-ghd3",
+  "version": "1.0.0",
+  "description": "Assignment 1 - Hello World: GitHub and d3  \r ===",
+  "main": "script.js",
+  "directories": {
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "d3": "^7.9.0"
+  }
+}

@@ -1,13 +1,36 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+ <html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Weather Forecast</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <link rel="stylesheet" href="style.css">
+ </head>
+ <body>
+  <h1 >Weekly Weather Forecast</h1>
+  <div class="chart-section">
+    <div class="key">
+  <h2>City: Worcester, MA (1/13-1/27/26)</h2>
+  <ul>
+    <li>Dark Blue Circles w. Red Line: Temps greater than freezing point </li>
+    <li>Gradient Green Circles w. Yellow Rectangles: Temps below freezing point but above 15 degrees </li>
+    <li>Black Line: Average of the temps</li>
+    <li>Light Blue Squares: Temps below 15 degrees </li>
+  </ul>
+</div>
+  <!-- <div class="chart-changer-buttons">
+   <button  type="button" class="bar-chart" title="Bar Chart"> Bar Chart</button>
+  <button  type="button" class="line-chart" title="Line Chart">Line Chart</button>
+  <button type="button" class="scatter-chart" title="Scatter Chart">Scatter Chart</button> 
+  </div> -->
+<div id="tooltip" class="hidden">
+  <p><strong>Day:</strong> <span id="day"></span></p>
+  <p><strong>Temperature:</strong> <span id="temperature"></span></p>
+</div>
 
-<script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
-</script>
+    </div>
+ </body>
+   <script src="script2.js"></script>
+
+ </html>
