@@ -1,13 +1,369 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<head>
+  <title>Claire's A1</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+    
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    
+    #container {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    
+    .tooltip {
+      position: absolute;
+      background: white;
+      border: 2px solid #333;
+      padding: 10px;
+      border-radius: 5px;
+      display: none;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>My D3 Graphics Project</h1>
+  <p style="text-align: center;">Hover over shapes to see info!</p>
+  
+  <div id="container"></div>
+  <div class="tooltip" id="tooltip"></div>
 
-<script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
-</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script>
+    const width = 900;
+    const height = 600;
+    
+    const svg = d3.select('#container')
+      .append('svg')
+      .attr('width', width)
+      .attr('height', height)
+      .style('background', 'white')
+      .style('border', '2px solid #333');
+    
+    const tooltip = d3.select('#tooltip');
+    
+    // Rectangles (houses)
+    // House 1
+    svg.append('rect')
+      .attr('x', 50)
+      .attr('y', 300)
+      .attr('width', 120)
+      .attr('height', 150)
+      .attr('fill', '#8B4513')
+      .attr('stroke', 'black')
+      .attr('stroke-width', 2)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('fill', '#A0522D');
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>Brown House</strong><br>Made with rectangles!');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('fill', '#8B4513');
+        tooltip.style('display', 'none');
+      });
+    
+    // House 2
+    svg.append('rect')
+      .attr('x', 250)
+      .attr('y', 320)
+      .attr('width', 100)
+      .attr('height', 130)
+      .attr('fill', '#FF6347')
+      .attr('stroke', 'black')
+      .attr('stroke-width', 2)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('fill', '#FF7F50');
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>Red House</strong><br>A cozy home!');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('fill', '#FF6347');
+        tooltip.style('display', 'none');
+      });
+    
+    // House 3
+    svg.append('rect')
+      .attr('x', 450)
+      .attr('y', 310)
+      .attr('width', 110)
+      .attr('height', 140)
+      .attr('fill', '#4169E1')
+      .attr('stroke', 'black')
+      .attr('stroke-width', 2)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('fill', '#6495ED');
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>Blue House</strong><br>Nice color!');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('fill', '#4169E1');
+        tooltip.style('display', 'none');
+      });
+    
+    // Polygons (Roof triangles)
+    svg.append('polygon')
+      .attr('points', '50,300 170,300 110,230')
+      .attr('fill', '#DC143C')
+      .attr('stroke', 'black')
+      .attr('stroke-width', 2)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('fill', '#FF1493');
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>Triangle Roof</strong><br>This is a polygon!');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('fill', '#DC143C');
+        tooltip.style('display', 'none');
+      });
+    
+    svg.append('polygon')
+      .attr('points', '250,320 350,320 300,260')
+      .attr('fill', '#8B0000')
+      .attr('stroke', 'black')
+      .attr('stroke-width', 2)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('fill', '#A52A2A');
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>Dark Red Roof</strong><br>Triangle polygon');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('fill', '#8B0000');
+        tooltip.style('display', 'none');
+      });
+    
+    svg.append('polygon')
+      .attr('points', '450,310 560,310 505,250')
+      .attr('fill', '#4B0082')
+      .attr('stroke', 'black')
+      .attr('stroke-width', 2)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('fill', '#8A2BE2');
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>Purple Roof</strong><br>Made with 3 points');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('fill', '#4B0082');
+        tooltip.style('display', 'none');
+      });
+    
+    // circles (Sun, trees, decorations)
+    // Sun
+    svg.append('circle')
+      .attr('cx', 750)
+      .attr('cy', 100)
+      .attr('r', 50)
+      .attr('fill', '#FFD700')
+      .attr('stroke', '#FFA500')
+      .attr('stroke-width', 3)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('r', 60);
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>The Sun</strong><br>A bright circle!');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('r', 50);
+        tooltip.style('display', 'none');
+      });
+    
+    // Tree tops (circles)
+    svg.append('circle')
+      .attr('cx', 650)
+      .attr('cy', 350)
+      .attr('r', 40)
+      .attr('fill', '#228B22')
+      .attr('stroke', '#006400')
+      .attr('stroke-width', 2)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('fill', '#32CD32');
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>Tree</strong><br>Green circle for leaves');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('fill', '#228B22');
+        tooltip.style('display', 'none');
+      });
+    
+    svg.append('circle')
+      .attr('cx', 780)
+      .attr('cy', 360)
+      .attr('r', 35)
+      .attr('fill', '#2E8B57')
+      .attr('stroke', '#006400')
+      .attr('stroke-width', 2)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('fill', '#3CB371');
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>Another Tree</strong><br>Different green!');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('fill', '#2E8B57');
+        tooltip.style('display', 'none');
+      });
+    
+    // lines (tree trunks, sun rays, ground)
+    // Tree trunks
+    svg.append('line')
+      .attr('x1', 650)
+      .attr('y1', 390)
+      .attr('x2', 650)
+      .attr('y2', 450)
+      .attr('stroke', '#8B4513')
+      .attr('stroke-width', 10)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('stroke', '#A0522D');
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>Tree Trunk</strong><br>This is a line!');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('stroke', '#8B4513');
+        tooltip.style('display', 'none');
+      });
+    
+    svg.append('line')
+      .attr('x1', 780)
+      .attr('y1', 395)
+      .attr('x2', 780)
+      .attr('y2', 450)
+      .attr('stroke', '#654321')
+      .attr('stroke-width', 8)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('stroke', '#8B4513');
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>Tree Trunk 2</strong><br>Brown line');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('stroke', '#654321');
+        tooltip.style('display', 'none');
+      });
+    
+    // Ground line
+    svg.append('line')
+      .attr('x1', 0)
+      .attr('y1', 450)
+      .attr('x2', 900)
+      .attr('y2', 450)
+      .attr('stroke', '#8B4513')
+      .attr('stroke-width', 4);
+    
+    // Sun rays (lines)
+    const rayAngles = [0, 45, 90, 135, 180, 225, 270, 315];
+    rayAngles.forEach(angle => {
+      const rad = angle * Math.PI / 180;
+      const x1 = 750 + 60 * Math.cos(rad);
+      const y1 = 100 + 60 * Math.sin(rad);
+      const x2 = 750 + 80 * Math.cos(rad);
+      const y2 = 100 + 80 * Math.sin(rad);
+      
+      svg.append('line')
+        .attr('x1', x1)
+        .attr('y1', y1)
+        .attr('x2', x2)
+        .attr('y2', y2)
+        .attr('stroke', '#FFA500')
+        .attr('stroke-width', 3);
+    });
+    
+    // Grass (small vertical lines)
+    for (let i = 0; i < 50; i++) {
+      svg.append('line')
+        .attr('x1', i * 18)
+        .attr('y1', 450)
+        .attr('x2', i * 18)
+        .attr('y2', 470)
+        .attr('stroke', '#228B22')
+        .attr('stroke-width', 2);
+    }
+    
+    // Windows (small rectangles)
+    svg.append('rect')
+      .attr('x', 85)
+      .attr('y', 350)
+      .attr('width', 30)
+      .attr('height', 30)
+      .attr('fill', '#87CEEB')
+      .attr('stroke', 'black')
+      .attr('stroke-width', 2);
+    
+    svg.append('rect')
+      .attr('x', 275)
+      .attr('y', 360)
+      .attr('width', 25)
+      .attr('height', 25)
+      .attr('fill', '#ADD8E6')
+      .attr('stroke', 'black')
+      .attr('stroke-width', 2);
+    
+    svg.append('rect')
+      .attr('x', 480)
+      .attr('y', 355)
+      .attr('width', 28)
+      .attr('height', 28)
+      .attr('fill', '#B0E0E6')
+      .attr('stroke', 'black')
+      .attr('stroke-width', 2);
+    
+    //star polygon (5-pointed)
+    const starPoints = [
+      [110, 80],
+      [120, 110],
+      [150, 110],
+      [125, 130],
+      [135, 160],
+      [110, 140],
+      [85, 160],
+      [95, 130],
+      [70, 110],
+      [100, 110]
+    ].map(p => p.join(',')).join(' ');
+    
+    svg.append('polygon')
+      .attr('points', starPoints)
+      .attr('fill', '#FFD700')
+      .attr('stroke', '#FFA500')
+      .attr('stroke-width', 2)
+      .on('mouseover', function(event) {
+        d3.select(this).attr('fill', '#FFFF00');
+        tooltip.style('display', 'block')
+          .style('left', event.pageX + 10 + 'px')
+          .style('top', event.pageY + 10 + 'px')
+          .html('<strong>Star</strong><br>10-point polygon!');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('fill', '#FFD700');
+        tooltip.style('display', 'none');
+      });
+  </script>
+</body>
+</html>

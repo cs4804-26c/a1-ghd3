@@ -85,3 +85,46 @@ Remember, it is up to *you* to define what constitutes a technical and design ac
 Be ambitious as these are designed to allow you to shape your learning.
 These are the only way to move from B to A territory.
 
+# CLAIRE'S A1 README FILE
+
+## Description
+This project is an interactive visualization created using D3.js that demonstrates the use of basic SVG graphics primitives. The scene depicts a simple neighborhood with three houses, trees, a sun, and decorative elements. All shapes respond to user interaction with hover effects and informative tooltips.
+
+![Whole picture screenshot](wholeScreenshot.png)
+![Sun screenshot](sunScreenshot.png)
+
+## Link: https://cdes404.github.io/a1-ghd3/
+
+## Technical Achievements
+
+1. ## Event-Driven Interactivity
+   - Implemented `mouseover` and `mouseout` event handlers on all major shapes
+   - Dynamic tooltip positioning based on mouse coordinates
+   - Smooth color transitions on hover for enhanced user experience
+
+2. ## Mathematical Shape Generation
+   - Programmatically generated sun rays using trigonometric calculations
+   - Created 50 grass blades using a loop with calculated positions
+   - Built a 10-pointed star polygon using coordinate arrays
+
+3. ## Tooltip System
+   - Custom tooltip that displays contextual information for each element
+   - Dynamic positioning to follow mouse cursor
+   - CSS transitions for smooth appearance/disappearance
+   - Prevents tooltip from interfering with interactions (pointer-events: none)
+
+## Design Achievements
+
+1. ## Cohesive Visual Narrative
+   - Created a unified scene with related elements
+
+2. ## Color Harmony and Variety
+   - Each house has a distinct color 
+   - Color choices reflect real-world objects
+   - Used 15+ different colors across the project
+
+3. ## Visual Hierarchy and Details
+   - Large focal point (sun) draws attention with rays and warm colors
+   - Mid-level elements (houses) provide main content
+   - Fine details (grass, windows) add depth 
+   - Varied stroke widths to create depth (thicker tree trunks, thinner grass)
