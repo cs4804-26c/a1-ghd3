@@ -1,13 +1,178 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>D3 Drag Shapes with Path</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      font-family: comic sans ms;
+    }
+  </style>
+</head>
+<body>
+  <div id="container"></div>
 
-<script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script type="module">
+    // Container using SVG
+    const svg = d3.select("#container")
+      .append("svg")
+      .attr("width", 700)
+      .attr("height", 520);
+
+    // Coordinates on hover
+    const tip = d3.select("body")
+      .append("div")
+      .style("position", "fixed")
+      .style("background", "white")
+      .style("border", "1px solid black")
+      .style("font", "12px arial")
+      .style("padding", "4px")
+      .style("opacity", 0);
+
+    // Show coordinate tooltip function
+    const showTooltip = (event) => {
+      const [x, y] = d3.pointer(event, svg.node());
+      tip.style("opacity", 1)
+        .style("left", (event.clientX + 10) + "px")
+        .style("top", (event.clientY + 10) + "px")
+        .text(`(${Math.round(x)}, ${Math.round(y)})`);
+    };
+    const hideTooltip = () => tip.style("opacity", 0);
+
+    // Title
+    svg.append("text")
+      .attr("x", 350)
+      .attr("y", 45)
+      .attr("text-anchor", "middle")
+      .attr("font-size", 28)
+      .attr("fill", "black")
+      .text("Drag the Shapes");
+
+    // Using a line to underline the title
+    svg.append("line")
+      .attr("x1", 230)
+      .attr("y1", 55)
+      .attr("x2", 470)
+      .attr("y2", 55)
+      .attr("stroke", "black")
+      .attr("stroke-width", 2);
+
+    // Border around middle container area
+    svg.append("rect")
+      .attr("x", 10)
+      .attr("y", 70)
+      .attr("width", 680)
+      .attr("height", 430)
+      .attr("fill", "none")
+      .attr("stroke", "black")
+      .attr("stroke-width", 4);
+
+    // Shape colors
+    const points = [
+      { id: "A", type: "square",   x: 220, y: 270, color: "steelblue" },
+      { id: "B", type: "circle",   x: 350, y: 320, color: "orange" },
+      { id: "C", type: "triangle", x: 500, y: 250, color: "green" }
+    ];
+
+    // Path connecting shapes
+    const routeLine = d3.line()
+      .x(d => d.x)
+      .y(d => d.y);
+    
+    const path = svg.append("path")
+      .attr("fill", "none")
+      .attr("stroke", "red")
+      .attr("stroke-width", 5)
+
+    function trianglePoints(cx, cy, size) {
+      return [
+        [cx, cy - size],
+        [cx - size, cy + size],
+        [cx + size, cy + size]
+      ].map(p => p.join(",")).join(" ");
+    }
+
+    function redraw() {
+      path.attr("d", routeLine(points));
+
+      // labels directly above each point
+      svg.selectAll("text.pointLabel")
+        .attr("x", d => d.x)
+        .attr("y", d => d.y - 18);
+        
+      svg.selectAll("rect.square")
+        .attr("x", d => d.x - 12)
+        .attr("y", d => d.y - 12);
+
+      svg.selectAll("circle.circle")
+        .attr("cx", d => d.x)
+        .attr("cy", d => d.y);
+
+      svg.selectAll("polygon.triangle")
+        .attr("points", d => trianglePoints(d.x, d.y, 14));
+    }
+
+    // D3 Drag Usage
+    const drag = d3.drag().on("drag", (event, d) => {
+      d.x = Math.max(25, Math.min(675, event.x));
+      d.y = Math.max(105, Math.min(485, event.y));
+      redraw();
+    });
+
+    // Shape Labels
+    svg.selectAll("text.pointLabel")
+      .data(points)
+      .join("text")
+      .attr("class", "pointLabel")
+      .attr("text-anchor", "middle")
+      .attr("font-size", 14)
+      .attr("fill", "black")
+      .attr("x", d => d.x)
+      .attr("y", d => d.y - 18)
+      .text(d => d.id);
+
+    // Square
+    svg.selectAll("rect.square")
+      .data(points.filter(p => p.type === "square"))
+      .join("rect")
+      .attr("class", "square")
+      .attr("width", 24)
+      .attr("height", 24)
+      .attr("fill", d => d.color)
+      .attr("x", d => d.x - 12)
+      .attr("y", d => d.y - 12)
+      .on("mousemove", showTooltip)
+      .on("mouseleave", hideTooltip)
+      .call(drag);
+
+    // Circle
+    svg.selectAll("circle.circle")
+      .data(points.filter(p => p.type === "circle"))
+      .join("circle")
+      .attr("class", "circle")
+      .attr("r", 12)
+      .attr("fill", d => d.color)
+      .attr("cx", d => d.x)
+      .attr("cy", d => d.y)
+      .on("mousemove", showTooltip)
+      .on("mouseleave", hideTooltip)
+      .call(drag);
+
+    // Triangle (using polygon)
+    svg.selectAll("polygon.triangle")
+      .data(points.filter(p => p.type === "triangle"))
+      .join("polygon")
+      .attr("class", "triangle")
+      .attr("fill", d => d.color)
+      .attr("points", d => trianglePoints(d.x, d.y, 14))
+      .on("mousemove", showTooltip)
+      .on("mouseleave", hideTooltip)
+      .call(drag);
+
+    redraw();
+  </script>
+</body>
+</html>
