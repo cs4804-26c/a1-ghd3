@@ -15,6 +15,10 @@ Features:
 
 Live Demo: https://gabrielolafs.github.io/a1-ghd3/
 
+Screen Shots:
+How Quillbert looks at start: /a1-ghd3/showing_quillbert/stare.png
+Demo of cursor in the middle of the sceen: /a1-ghd3/showing_quillbert/cross-eyed.png
+
 Technical Achievements:
 - Animated the mouth action
 - Made the eyes follow the cursor (linearly * 0.25 to give Quillbert some life)
