@@ -1,13 +1,279 @@
-<!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Assignment 1 - D3</title>
+    <style>
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 20px; }
+        h1 { margin: 0 0 10px 0; font-size: 22px; text-align: center; }
+        #controls { margin: 0 0 10px 0; display: flex; gap: 10px; align-items: center; justify-content: center; }
+        button { padding: 6px 10px; cursor: pointer; }
+        .note { font-size: 13px; opacity: 0.75; }
+        #viz { border: 1px solid rgba(0,0,0,0.12); border-radius: 10px; display: block; margin: 0 auto; }
 
+        .tooltip {
+            position: absolute;
+            pointer-events: none;
+            background: white;
+            border: 1px solid rgba(0,0,0,0.2);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body>
+<h1>Small D3 Dashboard: Bars + Points + Trend</h1>
+
+<div id="controls">
+    <button id="btn-1">Dataset 1</button>
+    <button id="btn-2">Dataset 2</button>
+    <span class="note">Hover bars/points for details.</span>
+</div>
+
+<svg id="viz" width="950" height="600"></svg>
+<div class="tooltip" id="tooltip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
+    // Colorblind-friendly-ish choices
+    const COLORS = {
+        bars: "#0072B2",
+        points: "#D55E00",
+        trend: "#009E73",
+        grid: "rgba(0,0,0,0.08)",
+        axis: "rgba(0,0,0,0.65)"
+    };
+
+    // Generic datasets (no real-world claims)
+    const data1 = [
+        { label: "A", value: 72, metric: 65 },
+        { label: "B", value: 78, metric: 70 },
+        { label: "C", value: 88, metric: 83 },
+        { label: "D", value: 60, metric: 55 },
+        { label: "E", value: 80, metric: 76 },
+        { label: "F", value: 74, metric: 82 }
+    ];
+
+    const data2 = [
+        { label: "A", value: 55, metric: 62 },
+        { label: "B", value: 66, metric: 58 },
+        { label: "C", value: 90, metric: 85 },
+        { label: "D", value: 77, metric: 73 },
+        { label: "E", value: 69, metric: 71 },
+        { label: "F", value: 83, metric: 79 }
+    ];
+
+    const svg = d3.select("#viz");
+    const tooltip = d3.select("#tooltip");
+
+    const W = +svg.attr("width");
+    const H = +svg.attr("height");
+
+    // bottom of page is for “primitive gallery”
+    const galleryHeight = 140;
+
+    const margin = { top: 30, right: 30, bottom: 70, left: 60 };
+    const innerW = W - margin.left - margin.right;
+    const innerH = (H - galleryHeight) - margin.top - margin.bottom;
+
+    const g = svg.append("g")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+    const gridG = g.append("g");
+    const barsG = g.append("g");
+    const trendG = g.append("g");
+    const pointsG = g.append("g");
+    const axisGx = g.append("g").attr("transform", `translate(0,${innerH})`);
+    const axisGy = g.append("g");
+
+    // Dataset label (centered, near the top of the SVG)
+    const datasetLabel = svg.append("text")
+        .attr("x", W / 2)
+        .attr("y", 22) // higher than before
+        .attr("text-anchor", "middle")
+        .attr("font-size", 16)
+        .attr("font-weight", 800)
+        .attr("fill", "rgba(0,0,0,0.75)")
+        .text("Dataset 1");
+
+    // Scales
+    const x = d3.scaleBand().range([0, innerW]).padding(0.18);
+    const y = d3.scaleLinear().range([innerH, 0]);
+
+    const trendLine = d3.line()
+        .x(d => x(d.label) + x.bandwidth() / 2)
+        .y(d => y(d.metric));
+
+    function showTooltip(event, html) {
+        tooltip.html(html)
+            .style("left", (event.pageX + 12) + "px")
+            .style("top", (event.pageY + 12) + "px")
+            .style("opacity", 1);
+    }
+    function hideTooltip() { tooltip.style("opacity", 0); }
+
+    function render(data, name) {
+        datasetLabel.text(name);
+
+        x.domain(data.map(d => d.label));
+        const maxY = d3.max(data, d => Math.max(d.value, d.metric));
+        y.domain([0, Math.ceil(maxY / 10) * 10]);
+
+        // Gridlines
+        const ticks = y.ticks(6);
+        gridG.selectAll("line")
+            .data(ticks, d => d)
+            .join(
+                enter => enter.append("line")
+                    .attr("x1", 0).attr("x2", innerW)
+                    .attr("y1", d => y(d)).attr("y2", d => y(d))
+                    .attr("stroke", COLORS.grid),
+                update => update
+                    .attr("y1", d => y(d)).attr("y2", d => y(d)),
+                exit => exit.remove()
+            );
+
+        // Axes
+        axisGx.call(d3.axisBottom(x))
+            .selectAll("text")
+            .attr("transform", "rotate(-15)")
+            .style("text-anchor", "end");
+
+        axisGy.call(d3.axisLeft(y));
+
+        axisGx.selectAll("path, line").attr("stroke", COLORS.axis);
+        axisGy.selectAll("path, line").attr("stroke", COLORS.axis);
+
+        // Bars (rectangles)
+        barsG.selectAll("rect")
+            .data(data, d => d.label)
+            .join(
+                enter => enter.append("rect")
+                    .attr("x", d => x(d.label))
+                    .attr("width", x.bandwidth())
+                    .attr("y", innerH)
+                    .attr("height", 0)
+                    .attr("fill", COLORS.bars)
+                    .attr("opacity", 0.9)
+                    .on("mousemove", (event, d) => {
+                        showTooltip(event, `<b>Category ${d.label}</b><br/>value: ${d.value}<br/>metric: ${d.metric}`);
+                    })
+                    .on("mouseleave", hideTooltip)
+                    .transition().duration(650)
+                    .attr("y", d => y(d.value))
+                    .attr("height", d => innerH - y(d.value)),
+                update => update
+                    .on("mousemove", (event, d) => {
+                        showTooltip(event, `<b>Category ${d.label}</b><br/>value: ${d.value}<br/>metric: ${d.metric}`);
+                    })
+                    .on("mouseleave", hideTooltip)
+                    .transition().duration(650)
+                    .attr("x", d => x(d.label))
+                    .attr("width", x.bandwidth())
+                    .attr("y", d => y(d.value))
+                    .attr("height", d => innerH - y(d.value)),
+                exit => exit.transition().duration(300).attr("y", innerH).attr("height", 0).remove()
+            );
+
+        // Points (circles)
+        pointsG.selectAll("circle")
+            .data(data, d => d.label)
+            .join(
+                enter => enter.append("circle")
+                    .attr("cx", d => x(d.label) + x.bandwidth()/2)
+                    .attr("cy", innerH)
+                    .attr("r", 7)
+                    .attr("fill", COLORS.points)
+                    .attr("stroke", "white")
+                    .attr("stroke-width", 1.5)
+                    .on("mousemove", (event, d) => {
+                        showTooltip(event, `<b>Category ${d.label}</b><br/>metric: ${d.metric}`);
+                    })
+                    .on("mouseleave", hideTooltip)
+                    .transition().duration(650)
+                    .attr("cy", d => y(d.metric)),
+                update => update
+                    .on("mousemove", (event, d) => {
+                        showTooltip(event, `<b>Category ${d.label}</b><br/>metric: ${d.metric}`);
+                    })
+                    .on("mouseleave", hideTooltip)
+                    .transition().duration(650)
+                    .attr("cx", d => x(d.label) + x.bandwidth()/2)
+                    .attr("cy", d => y(d.metric)),
+                exit => exit.transition().duration(300).attr("cy", innerH).remove()
+            );
+
+        // Trend line (path)
+        trendG.selectAll("path")
+            .data([data])
+            .join(
+                enter => enter.append("path")
+                    .attr("fill", "none")
+                    .attr("stroke", COLORS.trend)
+                    .attr("stroke-width", 3)
+                    .attr("opacity", 0.85)
+                    .attr("d", trendLine)
+                    .attr("stroke-dasharray", function() {
+                        const len = this.getTotalLength();
+                        return `${len} ${len}`;
+                    })
+                    .attr("stroke-dashoffset", function() {
+                        return this.getTotalLength();
+                    })
+                    .transition().duration(700)
+                    .attr("stroke-dashoffset", 0),
+                update => update
+                    .transition().duration(650)
+                    .attr("d", trendLine),
+                exit => exit.remove()
+            );
+    }
+
+    // Initial render
+    render(data1, "Dataset 1");
+
+    // Buttons
+    d3.select("#btn-1").on("click", () => render(data1, "Dataset 1"));
+    d3.select("#btn-2").on("click", () => render(data2, "Dataset 2"));
+
+    // ---- Primitive Gallery  ----
+    const galleryY = H - galleryHeight + 20;
+
+    svg.append("text")
+        .attr("x", 20)
+        .attr("y", galleryY - 10)
+        .attr("font-size", 14)
+        .attr("font-weight", 700)
+        .text("Primitive Gallery (explicit requirement check):");
+
+    // Rectangle
+    svg.append("rect")
+        .attr("x", 20).attr("y", galleryY)
+        .attr("width", 140).attr("height", 70)
+        .attr("fill", "#4E79A7");
+
+    // Circle
+    svg.append("circle")
+        .attr("cx", 230).attr("cy", galleryY + 35)
+        .attr("r", 35)
+        .attr("fill", "#F28E2B");
+
+    // Line
+    svg.append("line")
+        .attr("x1", 320).attr("y1", galleryY + 10)
+        .attr("x2", 500).attr("y2", galleryY + 60)
+        .attr("stroke", "#59A14F")
+        .attr("stroke-width", 6);
+
+    // Polygon
+    svg.append("polygon")
+        .attr("points", `580,${galleryY+65} 640,${galleryY+10} 720,${galleryY+30} 690,${galleryY+85} 610,${galleryY+90}`)
+        .attr("fill", "#E15759")
+        .attr("stroke", "rgba(0,0,0,0.5)")
+        .attr("stroke-width", 2);
 </script>
+</body>
+</html>
