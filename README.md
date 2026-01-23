@@ -11,6 +11,8 @@ Technical Achievements:
 - Implemented a helper function for creating polygons without needing to manually figure out x and y coordinates
 - Circles can change color and expand if you hover over them
 - Polygons repeatedly rotate when clicked
+
+
 Design Achievements:
 ---
 - Experimented with different hex codes to make coloring more cohesive and playful
@@ -18,6 +20,8 @@ Design Achievements:
 - Played around with placement of different objects to create a more appealing visual
 
 ** Utilized online d3 tutorials and resources as well as Claude AI to help get started on syntax, troubleshoot, and also help calculate spacing between different objects and for polygon points. 
+
+
 
 This is a starting project to make sure you can write and host a webpage that generates graphics using d3. 
 
