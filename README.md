@@ -18,11 +18,10 @@ Design Achievements:
 - Experimented with different hex codes to make coloring more cohesive and playful
 - Added interactive animations to make webpage more interesting
 - Played around with placement of different objects to create a more appealing visual
-
 ** Utilized online d3 tutorials and resources as well as Claude AI to help get started on syntax, troubleshoot, and also help calculate spacing between different objects and for polygon points. 
 
-
-
+Assignment details
+---
 This is a starting project to make sure you can write and host a webpage that generates graphics using d3. 
 
 The primary goal is to be able to generate graphics primitives (circles, rectangles, lines, polygons) at different locations on the screen with different colors. 
