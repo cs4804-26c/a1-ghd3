@@ -114,20 +114,27 @@
     const [x,y] = d3.pointer(event);
     const max_puple_move = eye_radius - puple_radius
 
-    puple1_distance_from_center = [x - puple1_center[0], y - puple1_center[1]]
-    puple2_distance_from_center = [x - puple2_center[0], y - puple2_center[1]]
+    // x and y vals in an arr
+    puple1_distancesFromCenter = [x - puple1_center[0], y - puple1_center[1]]
+    puple2_distancesFromCenter = [x - puple2_center[0], y - puple2_center[1]]
 
+    // total distance traveled
+    puple1_distanceToTravel = Math.sqrt((x - eye1_center[0]) ** 2 + (y - eye1_center[1]) ** 2);
+    puple2_distanceToTravel = Math.sqrt((x - eye2_center[0]) ** 2 + (y - eye2_center[1]) ** 2);
+  
     // find the angle of puple relitive to eye ball
-    puple1_angle = Math.atan2(puple1_distance_from_center[1], puple1_distance_from_center[0])
-    puple2_angle = Math.atan2(puple2_distance_from_center[1], puple2_distance_from_center[0])
+    puple1_angle = Math.atan2(puple1_distancesFromCenter[1], puple1_distancesFromCenter[0])
+    puple2_angle = Math.atan2(puple2_distancesFromCenter[1], puple2_distancesFromCenter[0])
 
+    // find the max values (sign values make min misbehave)
+    const puple1_moveDistance = Math.min(puple1_distanceToTravel * .25, max_puple_move);
+    const puple2_moveDistance = Math.min(puple2_distanceToTravel * .25, max_puple_move);
+  
     // set the values and bound it to the repective eyeball bounds
-    if (puple1_distance_)
-    puple1_x = eye1_center[0] + Math.min(Math.cos(puple1_angle) * max_puple_move, Math.cos(puple1_angle) * puple1_distance_from_center[0] * .25)
-    puple1_y = eye1_center[1] + Math.min(Math.sin(puple1_angle) * max_puple_move, Math.sin(puple1_angle) * puple1_distance_from_center[1] * .25)
-
-    puple2_x = eye2_center[0] + Math.min(Math.cos(puple2_angle) * max_puple_move, Math.cos(puple2_angle) * puple2_distance_from_center[0] * .25)
-    puple2_y = eye2_center[1] + Math.min(Math.sin(puple2_angle) * max_puple_move, Math.sin(puple2_angle) * puple2_distance_from_center[1] * .25)
+    puple1_x = eye1_center[0] + Math.cos(puple1_angle) * puple1_moveDistance;
+    puple1_y = eye1_center[1] + Math.sin(puple1_angle) * puple1_moveDistance;
+    puple2_x = eye2_center[0] + Math.cos(puple2_angle) * puple2_moveDistance;
+    puple2_y = eye2_center[1] + Math.sin(puple2_angle) * puple2_moveDistance;
 
     puple1.attr("cx", puple1_x).attr("cy", puple1_y);
     puple2.attr("cx", puple2_x).attr("cy", puple2_y);
