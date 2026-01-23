@@ -127,7 +127,7 @@
       .attr("stroke-width", 4);
 
     // hover interactivity for filled shapes
-    svg.selectAll("circle, rect, polygon")
+    svg.selectAll("circle, rect, polygon, path[fill]:not([fill='none'])")
       .on("mouseover", function() {
         d3.select(this)
           .attr("opacity", 0.7)
@@ -153,7 +153,7 @@
     // click interactivity 
     var colors = ["tomato", "steelblue", "gold", "mediumseagreen", "purple", "coral", "teal", "hotpink"];
     
-    svg.selectAll("circle, rect, polygon")
+    svg.selectAll("circle, rect, polygon, path[fill]:not([fill='none'])")
       .style("cursor", "pointer")
       .on("click", function() {
         var randomColor = colors[Math.floor(Math.random() * colors.length)];
