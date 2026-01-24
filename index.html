@@ -1,13 +1,48 @@
 <!DOCTYPE html>
+
 <div id="container"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
 
 <script>
   console.log(d3); // test if d3 is loaded
+
   // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
+  const width = 600;
+  const height = 400;
+
+  const svg = d3.select("#container")
+    .append("svg")
+    .attr("width", width)
+    .attr("height", height)
+    .style("border", "1px solid #ccc");
+
+  // Add Rectangles (square) 
+  svg.append("rect")
+    .attr("x", 50)
+    .attr("y", 50)
+    .attr("width", 100)
+    .attr("height", 100)
+    .attr("fill", "blue");
+
+  // Add Circles 
+  svg.append("circle")
+    .attr("cx", 300)
+    .attr("cy", 100)
+    .attr("r", 50)
+    .attr("fill", "green");
+
+  // Add Lines 
+  svg.append("line")
+    .attr("x1", 100)
+    .attr("y1", 250)
+    .attr("x2", 500)
+    .attr("y2", 250)
+    .attr("stroke", "purple")
+    .attr("stroke-width", 5);
+
+  // Add Polygons 
+  svg.append("polygon")
+    .attr("points", "300,200 350,300 250,300")
+    .attr("fill", "pink");
 </script>
