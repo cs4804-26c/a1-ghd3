@@ -3,11 +3,147 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script type="module">
 
-<script>
   console.log(d3); // test if d3 is loaded
   // Add an SVG
-  // Add Rectangles
+  const svg = d3.create("svg")
+    .attr("width", 800)
+    .attr("height", 800)
+    .attr("viewBox", "0 0 800 800");
+  
+  // Background
+  svg.append("rect")
+    .attr("width",800)
+    .attr("height",800)
+    .attr('fill', '#F1BAFF')
+  // Text asterisks
+  svg.append("text")
+    .attr("x", 400)
+    .attr("y", 150)
+    .attr("font-size", 50)
+    .attr("font-family", "Arial")
+    .attr("fill", "#897DFF")
+    .text("*");
+  svg.append("text")
+    .attr("x", 200)
+    .attr("y", 600)
+    .attr("font-size", 50)
+    .attr("font-family", "Arial")
+    .attr("fill", "#DCFFBA")
+    .text("*");
+  svg.append("text")
+    .attr("x", 750)
+    .attr("y", 400)
+    .attr("font-size", 50)
+    .attr("font-family", "Arial")
+    .attr("fill", "#FFAF5E")
+    .text("*");
+  svg.append("text")
+    .attr("x", 100)
+    .attr("y", 220)
+    .attr("font-size", 50)
+    .attr("font-family", "Arial")
+    .attr("fill", "#10C4C7")
+    .text("*");
+  svg.append("text")
+    .attr("x", 650)
+    .attr("y", 680)
+    .attr("font-size", 50)
+    .attr("font-family", "Arial")
+    .attr("fill", "#FC7E95")
+    .text("*");
+
   // Add Circles
-  // Add Lines
-  // Add Polygons
+  // Face
+  svg.append("circle")
+    .attr("cx", 400)
+    .attr("cy", 400)
+    .attr("r", 200)
+    .attr('fill', '#FCFFBA')
+    .attr('stroke', '#FBFF00')
+    .attr('stroke-width',3)
+  // Changes red
+    .on("mouseover",function(){
+      d3.select(this).attr("fill","red");
+    })
+    .on("mouseout",function(){
+      d3.select(this).attr("fill","#FCFFBA");
+    });
+  // Eyes
+  // Left eye
+  // White part
+  svg.append("circle")
+    .attr("cx", 330)
+    .attr("cy", 350)
+    .attr("r", 20)
+    .attr('fill', 'white')
+  // Brown iris
+  svg.append("circle")
+    .attr("cx", 330)
+    .attr("cy", 350)
+    .attr("r", 10)
+    .attr('fill', '#5C4033');
+  // Pupil
+  svg.append("circle")
+    .attr("cx", 330)
+    .attr("cy", 350)
+    .attr("r", 5)
+    .attr('fill', 'black');
+  // Black outline
+  svg.append("circle")
+    .attr("cx", 330)
+    .attr("cy", 350)
+    .attr("r", 20)
+    .attr('fill', 'none')
+    .attr('stroke', 'black')
+    .attr('stroke-width',3);
+  // Right eye
+  // White part
+  svg.append("circle")
+    .attr("cx", 470)
+    .attr("cy", 350)
+    .attr("r", 20)
+    .attr('fill', 'white');
+  // Brown iris
+  svg.append("circle")
+    .attr("cx", 470)
+    .attr("cy", 350)
+    .attr("r", 10)
+    .attr('fill', '#5C4033');
+  // Pupil
+  svg.append("circle")
+    .attr("cx", 470)
+    .attr("cy", 350)
+    .attr("r", 5)
+    .attr('fill', 'black');
+  // Black outline
+  svg.append("circle")
+    .attr("cx", 470)
+    .attr("cy", 350)
+    .attr("r", 20)
+    .attr('fill', 'none')
+    .attr('stroke', 'black')
+    .attr('stroke-width',3);
+
+  // Traingle nose
+  const triangle = d3.symbol()
+    .type(d3.symbolTriangle)
+    .size(500);
+  svg.append("path")
+    .attr("d",triangle)
+    .attr("fill","black")
+    .attr("transform","translate(400,400) rotate(90)");
+
+  // Smile
+  const arc = d3.arc()
+    .innerRadius(103)
+    .outerRadius(107)
+    .startAngle(Math.PI / 8)
+    .endAngle(Math.PI - Math.PI / 8);
+  svg.append("path")
+    .attr("d", arc())
+    .attr("transform", "translate(400, 400) rotate(90)")
+    .attr('fill', 'black')
+
+document.getElementById("container").appendChild(svg.node());
+
 </script>
