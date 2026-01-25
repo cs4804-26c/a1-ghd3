@@ -7,7 +7,7 @@ const marginLeft = 40;
 
 // Declare the x (horizontal position) scale.
 const x = d3.scaleUtc()
-    .domain([new Date("2026-01-01"), new Date("2027-01-01")])
+    .domain([new Date("2026-01-01"), new Date("2028-01-01")])
     .range([marginLeft, width - marginRight]);
 
 // Declare the y (vertical position) scale.
@@ -33,10 +33,20 @@ svg.append("g")
 // Example data points
 const data = [
     { x: new Date("2026-03-01"), y: 30 },
+    { x: new Date("2026-04-15"), y: 45 },
+    { x: new Date("2026-05-10"), y: 50 },
     { x: new Date("2026-06-15"), y: 60 },
     { x: new Date("2026-07-01"), y: 10 },
+    { x: new Date("2026-08-20"), y: 75 },
     { x: new Date("2026-09-01"), y: 90 },
     { x: new Date("2026-10-15"), y: 95 },
+    { x: new Date("2026-11-05"), y: 40 },
+    { x: new Date("2027-01-01"), y: 20 },
+    { x: new Date("2027-03-15"), y: 55 },
+    { x: new Date("2027-06-01"), y: 80 },
+    { x: new Date("2027-09-10"), y: 70 },
+    { x: new Date("2027-12-25"), y: 85 },
+    { x: new Date("2028-01-01"), y: 50 },
 ];
 
 // Append circles for each data point
