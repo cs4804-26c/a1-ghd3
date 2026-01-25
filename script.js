@@ -35,7 +35,6 @@ svg.selectAll("circle")
     .attr("r", 5)
     .attr("fill", "blue");
 
-
 svg.append("text")
     .attr("x", width / 2)
     .attr("y", marginTop)
@@ -143,7 +142,9 @@ function renderTable() {
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("addData").addEventListener("click", () => {
         data.push({
-            x: new Date(new Date(2026, 0, 1).getTime() + Math.random() * (new Date(2028, 0, 1).getTime() - new Date(2026, 0, 1).getTime())),
+            x: new Date(new Date(2026, 0, 1).getTime() +
+                Math.random() *
+                (new Date(2028, 0, 1).getTime() - new Date(2026, 0, 1).getTime())),
             y: Math.random() * 100
         });
         console.log("Data added:", data);
