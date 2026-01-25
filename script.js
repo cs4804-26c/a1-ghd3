@@ -70,6 +70,30 @@ function renderCircles() {
         .attr("stroke-width", 2);
 }
 
+function renderStatistics() {
+    d3.select("#container").selectAll(".statistics").remove();
+
+    const statsDiv = d3.select("#container").insert("div", "table")
+        .attr("class", "statistics");
+
+    if (data.length > 0) {
+        const mean = d3.mean(data, d => d.y).toFixed(2);
+        const median = d3.median(data, d => d.y).toFixed(2);
+        const high = d3.max(data, d => d.y).toFixed(2);
+        const low = d3.min(data, d => d.y).toFixed(2);
+
+        statsDiv.html(`
+            <p><strong>Statistics:</strong></p>
+            <p>Mean: ${mean}</p>
+            <p>Median: ${median}</p>
+            <p>High: ${high}</p>
+            <p>Low: ${low}</p>
+        `);
+    } else {
+        statsDiv.html("<p><strong>Statistics:</strong> No data available.</p>");
+    }
+}
+
 function renderTable() {
     d3.select("#container").selectAll("table").remove();
 
@@ -106,12 +130,14 @@ function renderTable() {
     rows.selectAll("td")
         .data(row => columns.map(column => {
             return column === "Date"
-                ? { column, value: row.x.toISOString().split("T")[0] } // Format date
-                : { column, value: row.y.toFixed(2) }; // Format value
+                ? { column, value: row.x.toISOString().split("T")[0] }
+                : { column, value: row.y.toFixed(2) };
         }))
         .enter()
         .append("td")
         .text(d => d.value);
+
+    renderStatistics();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
