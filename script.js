@@ -5,74 +5,132 @@ const marginRight = 20;
 const marginBottom = 30;
 const marginLeft = 40;
 
-// Declare the x (horizontal position) scale.
-const x = d3.scaleUtc()
+const dateRange = d3.scaleUtc()
     .domain([new Date("2026-01-01"), new Date("2028-01-01")])
     .range([marginLeft, width - marginRight]);
 
-// Declare the y (vertical position) scale.
-const y = d3.scaleLinear()
+const moneySpent = d3.scaleLinear()
     .domain([0, 100])
     .range([height - marginBottom, marginTop]);
 
-// Create the SVG container.
 const svg = d3.create("svg")
     .attr("width", width)
     .attr("height", height);
 
-// Add the x-axis.
 svg.append("g")
     .attr("transform", `translate(0,${height - marginBottom})`)
-    .call(d3.axisBottom(x));
+    .call(d3.axisBottom(dateRange));
 
-// Add the y-axis.
 svg.append("g")
     .attr("transform", `translate(${marginLeft},0)`)
-    .call(d3.axisLeft(y));
+    .call(d3.axisLeft(moneySpent));
 
-// Example data points
-const data = [
-    { x: new Date("2026-03-01"), y: 30 },
-    { x: new Date("2026-04-15"), y: 45 },
-    { x: new Date("2026-05-10"), y: 50 },
-    { x: new Date("2026-06-15"), y: 60 },
-    { x: new Date("2026-07-01"), y: 10 },
-    { x: new Date("2026-08-20"), y: 75 },
-    { x: new Date("2026-09-01"), y: 90 },
-    { x: new Date("2026-10-15"), y: 95 },
-    { x: new Date("2026-11-05"), y: 40 },
-    { x: new Date("2027-01-01"), y: 20 },
-    { x: new Date("2027-03-15"), y: 55 },
-    { x: new Date("2027-06-01"), y: 80 },
-    { x: new Date("2027-09-10"), y: 70 },
-    { x: new Date("2027-12-25"), y: 85 },
-    { x: new Date("2028-01-01"), y: 50 },
-];
+const data = [];
 
-// Append circles for each data point
 svg.selectAll("circle")
     .data(data)
     .join("circle")
-    .attr("cx", d => x(d.x)) // Map x value to the x scale
-    .attr("cy", d => y(d.y)) // Map y value to the y scale
-    .attr("r", 5)            // Set radius of the circle
-    .attr("fill", "blue");   // Set fill color of the circle
+    .attr("cx", d => dateRange(d.x))
+    .attr("cy", d => moneySpent(d.y))
+    .attr("r", 5)
+    .attr("fill", "blue");
 
-// Append a line connecting the averages
-const line = d3.line()
-    .x(d => x(d.x))
-    .y(d => y(d.y));
 
-const averageYStart = d3.mean(data.slice(0, Math.floor(data.length / 2)), d => d.y);
-const averageYEnd = d3.mean(data.slice(Math.floor(data.length / 2)), d => d.y);
+svg.append("text")
+    .attr("x", width / 2)
+    .attr("y", marginTop)
+    .attr("text-anchor", "middle")
+    .style("font-size", "30px")
+    .style("font-weight", "bold")
+    .text("Notable Expenses from 2026-2028");
 
-svg.append("line")
-    .attr("x1", marginLeft)
-    .attr("x2", width - marginRight)
-    .attr("y1", y(averageYStart))
-    .attr("y2", y(averageYEnd))
-    .attr("stroke", "red")
-    .attr("stroke-width", 2);
-
-// Append the SVG element.
 container.append(svg.node());
+
+function renderCircles() {
+    svg.selectAll("circle")
+        .data(data)
+        .join("circle")
+        .attr("cx", d => dateRange(d.x))
+        .attr("cy", d => moneySpent(d.y))
+        .attr("r", 5)
+        .attr("fill", "blue");
+
+    const averageYStart = d3.mean(data.slice(0, Math.floor(data.length / 2)), d => d.y);
+    const averageYEnd = d3.mean(data.slice(Math.floor(data.length / 2)), d => d.y);
+
+    svg.selectAll("line.average-line")
+        .data([null])
+        .join("line")
+        .attr("class", "average-line")
+        .attr("x1", marginLeft)
+        .attr("x2", width - marginRight)
+        .attr("y1", moneySpent(averageYStart))
+        .attr("y2", moneySpent(averageYEnd))
+        .attr("stroke", "red")
+        .attr("stroke-width", 2);
+}
+
+function renderTable() {
+    d3.select("#container").selectAll("table").remove();
+
+    const columns = ["Date", "Value"];
+
+    const table = d3.select("#container").append("table"),
+        thead = table.append("thead"),
+        tbody = table.append("tbody");
+
+    thead.append("tr")
+        .selectAll("th")
+        .data(columns)
+        .enter()
+        .append("th")
+        .text(d => d);
+
+    const rows = tbody.selectAll("tr")
+        .data(data)
+        .enter()
+        .append("tr")
+        .on("mouseover", (event, row) => {
+            svg.selectAll("circle")
+                .filter(d => d.x === row.x && d.y === row.y)
+                .attr("fill", "blue")
+                .attr("r", 10);
+        })
+        .on("mouseout", (event, row) => {
+            svg.selectAll("circle")
+                .filter(d => d.x === row.x && d.y === row.y)
+                .attr("fill", "blue")
+                .attr("r", 5);
+        });
+
+    rows.selectAll("td")
+        .data(row => columns.map(column => {
+            return column === "Date"
+                ? { column, value: row.x.toISOString().split("T")[0] } // Format date
+                : { column, value: row.y.toFixed(2) }; // Format value
+        }))
+        .enter()
+        .append("td")
+        .text(d => d.value);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("addData").addEventListener("click", () => {
+        data.push({
+            x: new Date(new Date(2026, 0, 1).getTime() + Math.random() * (new Date(2028, 0, 1).getTime() - new Date(2026, 0, 1).getTime())),
+            y: Math.random() * 100
+        });
+        console.log("Data added:", data);
+        renderCircles();
+        renderTable();
+    });
+
+    document.getElementById("resetData").addEventListener("click", () => {
+        data.length = 0;
+        console.log("Data reset:", data);
+        renderCircles();
+        renderTable();
+    });
+
+    renderTable();
+});
