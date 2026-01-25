@@ -30,5 +30,39 @@ svg.append("g")
     .attr("transform", `translate(${marginLeft},0)`)
     .call(d3.axisLeft(y));
 
+// Example data points
+const data = [
+    { x: new Date("2026-03-01"), y: 30 },
+    { x: new Date("2026-06-15"), y: 60 },
+    { x: new Date("2026-07-01"), y: 10 },
+    { x: new Date("2026-09-01"), y: 90 },
+    { x: new Date("2026-10-15"), y: 95 },
+];
+
+// Append circles for each data point
+svg.selectAll("circle")
+    .data(data)
+    .join("circle")
+    .attr("cx", d => x(d.x)) // Map x value to the x scale
+    .attr("cy", d => y(d.y)) // Map y value to the y scale
+    .attr("r", 5)            // Set radius of the circle
+    .attr("fill", "blue");   // Set fill color of the circle
+
+// Append a line connecting the averages
+const line = d3.line()
+    .x(d => x(d.x))
+    .y(d => y(d.y));
+
+const averageYStart = d3.mean(data.slice(0, Math.floor(data.length / 2)), d => d.y);
+const averageYEnd = d3.mean(data.slice(Math.floor(data.length / 2)), d => d.y);
+
+svg.append("line")
+    .attr("x1", marginLeft)
+    .attr("x2", width - marginRight)
+    .attr("y1", y(averageYStart))
+    .attr("y2", y(averageYEnd))
+    .attr("stroke", "red")
+    .attr("stroke-width", 2);
+
 // Append the SVG element.
 container.append(svg.node());
