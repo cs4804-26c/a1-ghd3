@@ -5,6 +5,15 @@
 ## Description
 This project uses D3.js to create a simple interactive scene. It features four basic shapes: a circle, a rectangle, a line, and a triangle (polygon). When you click the button, the shapes move and transform to create a "seesaw" scene.
 
+Original State:
+![alt text](image.png)
+
+Seesaw Formed:
+![alt text](image-1.png)
+
+Tilted:
+![alt text](image-2.png)
+
 ## Technical Achievements
 - **Coordinated Animation:** I used `d3.transition()` with same durations to move all four shapes at the same time when the button is clicked.
 - **Advanced Transformations:** - I used a `rotate` transform to tilt the rectangle so it matches the angle of the line.
