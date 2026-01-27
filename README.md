@@ -1,87 +1,133 @@
-Assignment 1 - Hello World: GitHub and d3  
-===
+# Interactive Face Visualization - Assignment 1: Hello World with d3
 
-This is a starting project to make sure you can write and host a webpage that generates graphics using d3. 
+## Project Description
 
-The primary goal is to be able to generate graphics primitives (circles, rectangles, lines, polygons) at different locations on the screen with different colors. 
+This project creates an interactive stylized face using d3.js and SVG graphics. The visualization demonstrates fundamental data visualization principles and features various geometric primitives rendered with d3, including a randomized histogram visualization of hair.
 
-The secondary goals are to 1) introduce you to coding on GitHub, including creating a gh-pages branch to host your visualizations, and 2) teach you how to host your web-based visualizations on a web-server, which opens up a world of possibilities.
+## Graphics Primitives
 
-You may write everything from scratch, or start with demo programs from books or the web. 
-If you do start with code that you found on any project, you **must identify** the source of the code in your README and, most importantly, make non-trivial changes to the code to make it your own so you really learn what you're doing.
-For AI-generated code, please see the policy in the syllabus.
+This project successfully implements **five graphics primitive types** (exceeding the requirement of four):
 
-For example, you could download one of the d3.js examples, read it through so you understand what it's doing, and then change the appearance of the graphical output to use different color schemes, different primitive shapes, different layouts of the primitives, and so on.
+1. **Polygons** - Head shape (hexagon), ears (triangles), nose (triangle)
+2. **Rectangles** - Eye whites with rounded corners
+3. **Circles** - Pupils 
+4. **Lines** - Antennae (stroke-based line elements)
+5. **Paths** - Mouth (quadratic curve using path element)
+6. **Text** - "Pablo" name label with gradient fill
 
-Resources
----
+## Colors
 
-If you need a JavaScript/HTML/CSS refresher, see [JavaScript Codeacademy](https://www.codecademy.com/en/tracks/javascript) or find one of your choosing on the web.
+The visualization employs a standardized palette of distinct colors:
 
-If you need a Git/GitHub refreseher, some possible resources include [Getting Started with GitHub](https://help.github.com/categories/bootcamp/), the [GitHub Guides](https://guides.github.com/) (especially the ones on Hello World, and Understanding the GitHub Flow, and Forking Projects), and [CodeSchool's Try Git Course](https://www.codeschool.com/courses/try-git).
+- **lightgrey** - Primary fill for head and ears
+- **maroon** - Outlines for head, ears, eyes, and nose + start color of name gradient
+- **grey** - Nose fill
+- **white** - Eye whites
+- **navy** - Pupils + end color of name gradient
+- **orange** - Mouth
+- **forestgreen** - Antennae
+- **black** - Hair (histogram bars)
+- **brown** - Hair hover state
 
-Requirements
----
+**Gradient:** A linear gradient from maroon to navy is applied to the "Pablo" text label, creating a smooth color transition from top left to bottom right.
 
-1. Your project should contain at least four kinds of graphics primitives (circles, rectangles, lines, polygons) in different colors. 
-2. Your document should identify the sources of the code if you start with code that you found. 
-3. Your code should be forked from the GitHub repo and linked using GitHub pages. See the "GitHub Details" section below for detailed instructions on how to do this.
+## Live Visualization
+http://avstoyanov.github.io/a1-ghd3-avstoyanov/index.html
 
-GitHub Details
----
+## Technical Achievement Description
 
-- Fork the GitHub Repository for Assignment 1. You now have a copy associated with your username.
-- Make changes to index.html to fulfill the project requirements. 
-- Make sure your "main" branch matches your "gh-pages" branch. See the GitHub Guides referenced above if you need help on making branches match. Spend some time learning this if you're new!
-- Edit the README.md with a link to your gh-pages site "http://YourUsernameGoesHere.github.io/01-ghd3/index.html".
+**Interactive Event-Driven Animations (12 points)**
 
-Submission Details
----
-- To submit, make a [Pull Request](https://help.github.com/articles/using-pull-requests/) on the original repository.
-- Note: name your pull request using the following scheme: 
-```
-a1-your Gh username-your first name-your lastname
+I demonstrate advanced functionality through three event handlers:
 
-```
+1. **Pupil Hover Animation** - The pupils respond to mouse events with smooth scale transitions. When the mouse hovers over them, the pupils expand from 14px to 20px radius. When it leaves, they contract back.
 
-Vis Details
----
+2. **Wink Click Animation** - Clicking the eyes triggers an eyelid animation that:
+   - Smoothly closes the clicked eye by reducing rectangle height from 60px to 10px
+   - Simultaneously updates the clip path rectangle to maintain proper pupil clipping during animation
+   - Re-opens the eye through a second transition back to full size
+   - Uses `.interrupt()` to allow rapid successive clicks that restart the animation
+   
+This demonstrates advanced SVG clip path animation and chained transitions.
 
-For this project you should use d3.js. Later projects will use other tools (e.g. Python libraries), but d3 is the industry standard for now.
-You can learn from examples on the [d3.js](http://d3js.org) site or start from scratch.
+3. **Interactive Histogram** - Hair bars change color from black to brown on hover using event handlers. This combines d3 data binding with interactivity.
 
-See the [Using d3js](https://github.com/mbostock/d3/wiki#using) documentation for how to run your own local server.
+**Data Visualization Implementation (contributes to technical achievement)**
 
-Creative solutions are welcome! In the past I've seen recreations of paintings, interactives, and more.
+- Uses `d3.bin()` to generate histogram bins from 1000 samples of random data
+- Applies polygon clipping to adapt the histogram to the character design
 
-Please go beyond the minimum requirements of this project-- we've made it SUPER basic so you can explore, or fill in any gaps in your understanding of web coding.
-Experiment with other aspects of the [d3 API](https://github.com/mbostock/d3/wiki/API-Reference) and [d3 Tutorials](https://github.com/mbostock/d3/wiki/Tutorials). 
-Try making the elements interactive, for example, or animate them.
+## Design Achievement Description
 
-Grading
----
+**Cohesive Visual Aesthetic with Strategic Color Theory (12 points)**
 
-Grades are on a 120 point scale. 
-96 points will be graded for functionality: the program does what the assignment requests with an informative README. 
+The design creates a unified, approachable character through deliberate color choices and visual hierarchy:
 
-We will use Google Chrome to view submissions. 
-Be sure to test your code there.
+- The maroon outlines provide strong definition against the light grey faces, establishing clear visual boundaries
+- The color state change during interaction (brown on hover) provides immediate visual feedback, making the interface feel responsive and interactive
+- The histogram hair creates an artistic data visualization element that rewards exploration and engagement
+- The interactive eyes add do the expolable elements and keep the user engaged
 
-Below are some, but not necessarily all, of the key points we will consider during grading:
+**Symmetry Through SVG Transformations**
 
-- Circles and Rectangles  
-- Lines  
-- Paths  
-- Different colors  
-- README Quality
-    - A description of what you have created. 1-2 screenshots are recommended for the README.  
-    - A working link to the hosted files (usually the gh-pages 'live' url)  
-    - Section for Technical and Design Achievements
+The design demonstrates efficient use of coordinate transformations:
 
-Technical Achievement Desription -- 12  
-Design Achievement Description -- 12
+- The right ear and right eye are created by mirroring the corresponding left element using `scale(-1,1)` with compensating translate operations, avoiding code duplication
 
-Remember, it is up to *you* to define what constitutes a technical and design achievements.
-Be ambitious as these are designed to allow you to shape your learning.
-These are the only way to move from B to A territory.
+**Engaging Character Design with Emotional Appeal**
 
+The face is designed to be approachable and memorable:
+
+- Large, expressive eyes dominate the composition and draw immediate attention
+- Simplified geometric features create a friendly, non-threatening appearance
+- Strategic element placement (ears on sides, antennae reaching upward) creates visual movement and personality
+- The unexpected histogram hair adds artistic depth, transforming a standard data visualization into a character design element
+- The "Pablo" name label positioned below the face serves as a nameplate, with bold typography and a maroon-to-navy gradient that echoes the character's color scheme while adding visual sophistication. Naming the character adds additional personality and connects with the viewer
+- The design successfully bridges the gap between technical data visualization and artistic expression
+
+## Code Style & Architecture
+
+**Emphasis on Reusability and Modularity**
+
+The code is structured to prioritize reuse and easy modification:
+
+- **Centralized Configuration**: All visual parameters (colors, dimensions, animation timings) are defined in configuration objects at the top of the script (`colors`, `stroke`, `layout`, `animationDuration`). This allows for quick visual adjustments without hunting through the code.
+
+- **Utility Functions**: The `drawPolygon()` helper function abstracts common polygon drawing logic and accepts optional transform parameters, enabling DRY (Don't Repeat Yourself) principles. Both ears and the nose use this function rather than duplicating SVG append code.
+
+- **Layout Object Pattern**: The `layout` object serves as a single source of truth for most geometric positioning.
+
+- **Helper Pattern for Repetitive Elements**: The `createEyeGroup()` and `createClipPath()` functions encapsulate the eye creation logic, making it trivial to add more eyes or adjust eye styling globally.
+
+**Ease of Modification**
+
+The architecture makes common modifications straightforward:
+
+- Change all face colors: Edit the `colors` object
+- Adjust animation speeds: Modify `animationDuration`
+- Reposition features: Update values in the `layout` object
+- Change hair histogram appearance: Adjust the `hair` configuration object
+- Add more interactive features: Leverage existing pattern of binding event handlers
+
+This design enables rapid iteration and experimentation while maintaining code clarity.
+
+
+## Code Attribution
+
+This project was developed entirely from scratch to demonstrate d3.js fundamentals. No external code examples were adapted; References to the D3 documentation and graph examples were used to learn how to use the API. all visualization logic was written to develop an understanding of:
+
+- d3 selections
+- SVG primitive creation
+- styling
+- Event binding and interaction handling
+- Data transformation and scaling
+- Transition animations and timing
+- Clip paths and advanced SVG techniques
+
+The project draws on official d3.js documentation and examples from d3js.org but represents original implementation.
+
+## References
+
+- [d3.js Documentation](https://d3js.org)
+- [SVG Specification](https://developer.mozilla.org/en-US/docs/Web/SVG)
+- [d3 Transitions API](https://github.com/d3/d3-transition)

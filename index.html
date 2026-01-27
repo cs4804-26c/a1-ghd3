@@ -1,13 +1,244 @@
-<!DOCTYPE html>
+<!doctype html>
 <div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://d3js.org/d3.v7.min.js"></script>
 <script type="module">
-
-<script>
   console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
+  
+  const width = 900, height = 600;
+  const center = {x: width / 2, y: height / 2};
+  
+  const svg = d3.create("svg")
+    .attr("width", width)
+    .attr("height", height);
+
+  // Colors
+  const colors = {
+    primary: 'lightgrey',
+    outline: 'maroon',
+    nose: 'grey',
+    eyeWhite: 'white',
+    pupil: 'navy',
+    mouth: 'orange',
+    antenna: 'forestgreen',
+    hair: 'black',
+    hairHover: 'brown'
+  };
+  
+  // Stroke
+  const stroke = {width: 2, outlineWidth: 3, hairOutlineWidth: 6};
+  const animationDuration = {wink: 150, pupilHover: 120};
+  
+  // Layout (points grouped)
+  const layout = {
+    head: {
+      left: 250, right: 650,
+      // use center.x where the head is centered
+      points: [[center.x, 80], [250, 170], [250, 330], [center.x, 420], [650, 330], [650, 170]]
+    },
+    ear: {
+      // left-ear absolute points (right ear is mirrored)
+      points: [[180, 120], [220, 180], [240, 140]]
+    },
+    nose: {
+      // nose points around center.x
+      points: [[center.x, 260], [center.x - 15, 300], [center.x + 15, 300]]
+    },
+    mouth: { points: [[center.x - 90, 320], [center.x, 380], [center.x + 90, 320]] },
+    antennae: { left: 420, right: 480, dist: 20, y1: 80, y2: 40 },
+    hair: { y: 80, height: 150},
+    eye: {x: 330, y: 200, w: 100, h: 60, cx: 380, cy: 230, r: 14}
+  };
+
+  const drawPolygon = (points, fill, stroke = colors.outline, strokeWidth = stroke.outlineWidth, transform = null) => {
+    const polygon = svg.append('polygon')
+      .attr('points', points)
+      .attr('fill', fill)
+      .attr('stroke', stroke)
+      .attr('stroke-width', strokeWidth);
+    if (transform) polygon.attr('transform', transform);
+    return polygon;
+  };
+
+  // Head
+  const headPoints = layout.head.points.map(p => p.join(',')).join(' ');
+  drawPolygon(headPoints, colors.primary, colors.outline, stroke.outlineWidth);
+
+  // Ears
+  const leftEarPoints = layout.ear.points.map(p => p.join(',')).join(' ');
+  drawPolygon(leftEarPoints, colors.primary, colors.outline, stroke.outlineWidth);
+  drawPolygon(leftEarPoints, colors.primary, colors.outline, stroke.outlineWidth, 
+  `translate(${center.x},0) scale(-1,1) translate(-${center.x},0)`);
+
+  // Nose
+  const nosePoints = layout.nose.points.map(p => p.join(',')).join(' ');
+  drawPolygon(nosePoints, colors.nose);
+
+  // Eyes
+  const eyeCorner = 10;
+  const eyeClips = ['eye-clip-left', 'eye-clip-right'];
+  const eyeClasses = ['left-eye', 'right-eye'];
+  
+  const createEyeGroup = (clip, eyeClass) => {
+    const group = svg.append('g').attr('class', `eye-group ${eyeClass}`);
+    group.append('rect')
+      .attr('class', 'eye')
+      .attr('x', layout.eye.x).attr('y', layout.eye.y).attr('width', layout.eye.w).attr('height', layout.eye.h)
+      .attr('rx', eyeCorner).attr('ry', eyeCorner)
+      .attr('fill', colors.eyeWhite).attr('stroke', colors.outline).attr('stroke-width', stroke.width);
+    group.append('circle')
+      .attr('class', 'eyeball')
+      .attr('cx', layout.eye.cx).attr('cy', layout.eye.cy).attr('r', layout.eye.r).attr('fill', colors.pupil)
+      .attr('clip-path', `url(#${clip})`);
+    return group;
+  };
+  
+  const leftEyeGroup = createEyeGroup(eyeClips[0], eyeClasses[0]);
+  
+  const rightEyeGroup = leftEyeGroup.node().cloneNode(true);
+  const rightEyeSelection = d3.select(rightEyeGroup);
+  rightEyeSelection
+    .attr('class', `eye-group ${eyeClasses[1]}`)
+    .attr('transform',  `translate(${center.x},0) scale(-1,1) translate(-${center.x},0)`);
+  rightEyeSelection.select('circle.eyeball').attr('clip-path', `url(#${eyeClips[1]})`);
+  svg.node().appendChild(rightEyeGroup);
+
+  const defs = svg.append('defs');
+  const clipPaths = {};
+  
+  const createClipPath = (id) => {
+    clipPaths[id] = defs.append('clipPath')
+      .attr('id', id)
+      .append('rect')
+      .attr('x', layout.eye.x).attr('y', layout.eye.y)
+      .attr('width', layout.eye.w).attr('height', layout.eye.h)
+      .attr('rx', eyeCorner).attr('ry', eyeCorner);
+    return clipPaths[id];
+  };
+  
+  eyeClips.forEach(clip => createClipPath(clip));
+
+  // Eye Interaction
+  const smallH = 10;
+  const targetY = layout.eye.y + Math.round((layout.eye.h - smallH) / 2);
+  
+  svg.selectAll('circle.eyeball')
+    .on('mouseenter', function() { d3.select(this).transition().duration(animationDuration.pupilHover).attr('r', 20); })
+    .on('mouseleave', function() { d3.select(this).transition().duration(animationDuration.pupilHover).attr('r', layout.eye.r); })
+    .style('cursor', 'pointer')
+    .on('click', function() {
+      const parent = d3.select(this.parentNode);
+      const rect = parent.select('rect.eye');
+      const isLeft = parent.classed(eyeClasses[0]);
+      const clipId = isLeft ? eyeClips[0] : eyeClips[1];
+      const clipRect = clipPaths[clipId];
+      
+      const animateEyelid = (sel) => sel
+        .interrupt()
+        .transition().duration(animationDuration.wink)
+          .attr('height', smallH).attr('y', targetY)
+        .transition().duration(animationDuration.wink)
+          .attr('height', layout.eye.h).attr('y', layout.eye.y);
+      
+      animateEyelid(rect);
+      animateEyelid(clipRect);
+    });
+
+  // Mouth
+  svg.append('path')
+    .attr('d', `M${layout.mouth.points[0].join(',')} Q${layout.mouth.points[1].join(',')} ${layout.mouth.points[2].join(',')}`)
+    .attr('stroke', colors.mouth).attr('stroke-width', 6)
+    .attr('fill', 'none').attr('stroke-linecap', 'round');
+
+  // Antennas
+  const antennas = [{x1: layout.antennae.left, x2: layout.antennae.left - layout.antennae.dist}, {x1: layout.antennae.right, x2: layout.antennae.right + layout.antennae.dist}];
+  svg.selectAll('line.antenna')
+    .data(antennas).join('line')
+    .attr('x1', d => d.x1).attr('y1', layout.antennae.y1)
+    .attr('x2', d => d.x2).attr('y2', layout.antennae.y2)
+    .attr('stroke', colors.antenna).attr('stroke-width', 4).attr('stroke-linecap', 'round');
+
+
+  // Top of hairline
+  const topEdgeIndices = [1, 0, 5];
+  const topEdgePoints = topEdgeIndices.map(i => layout.head.points[i].join(',')).join(' ');
+  svg.append('polyline')
+    .attr('points', topEdgePoints)
+    .attr('fill', 'none')
+    .attr('stroke', colors.hair).attr('stroke-width', 6)
+    .attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+  // Hair (histogram)
+  const hair = {
+    bins: 100,
+    x0: layout.head.left, x1: layout.head.right,
+    y: layout.hair.y,
+    height: layout.hair.height,
+    sampleSize: 1000
+  };
+  hair.width = hair.x1 - hair.x0;
+
+  // Clip-path using head polygon
+  defs.append('clipPath')
+    .attr('id', 'clipHead')
+    .append('polygon')
+    .attr('points', layout.head.points.map(p => `${p[0] - hair.x0},${p[1] - hair.y}`).join(' '));
+
+  const hairData = d3.range(hair.sampleSize).map(() => ({v: Math.random()}));
+
+  const bins = d3.bin()
+    .thresholds(hair.bins)
+    .value(d => d.v)(hairData);
+
+  const x = d3.scaleLinear()
+    .domain([bins[0].x0, bins[bins.length - 1].x1])
+    .range([0, hair.width]);
+
+  const y = d3.scaleLinear()
+    .domain([0, d3.max(bins, d => d.length)])
+    .range([0, hair.height]);
+
+  const hairGroup = svg.append('g')
+    .attr('id', 'hair')
+    .attr('clip-path', 'url(#clipHead)')
+    .attr('transform', `translate(${hair.x0},${hair.y})`);
+
+  hairGroup.append('g')
+    .attr('fill', colors.hair)
+    .selectAll('rect')
+    .data(bins)
+    .join('rect')
+      .attr('x', d => x(d.x0) + 1)
+      .attr('width', d => Math.max(0, x(d.x1) - x(d.x0) - 1))
+      .attr('y', 0)
+      .attr('height', d => y(d.length))
+      .on('mouseenter', (event) => { d3.select(event.currentTarget).attr('fill', colors.hairHover); })
+      .on('mouseleave', (event) => { d3.select(event.currentTarget).attr('fill', colors.hair); });
+
+  // Name
+  svg.append('text')
+    .attr('x', center.x)
+    .attr('y', 470)
+    .attr('text-anchor', 'middle')
+    .attr('font-size', '48px')
+    .attr('font-weight', 'bold')
+    .attr('fill', 'url(#pabloGradient)')
+    .text('Pablo');
+
+  // Gradient for name
+  const gradient = defs.append('linearGradient')
+    .attr('id', 'pabloGradient')
+    .attr('x1', '0%')
+    .attr('y1', '0%')
+    .attr('x2', '100%')
+    .attr('y2', '100%');
+  
+  gradient.append('stop')
+    .attr('offset', '0%')
+    .attr('stop-color', colors.outline);
+  
+  gradient.append('stop')
+    .attr('offset', '100%')
+    .attr('stop-color', colors.pupil);
+
+
+  container.append(svg.node());
 </script>
