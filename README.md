@@ -1,87 +1,48 @@
-Assignment 1 - Hello World: GitHub and d3  
+A1 - Peter Czepiel
 ===
 
-This is a starting project to make sure you can write and host a webpage that generates graphics using d3. 
-
-The primary goal is to be able to generate graphics primitives (circles, rectangles, lines, polygons) at different locations on the screen with different colors. 
-
-The secondary goals are to 1) introduce you to coding on GitHub, including creating a gh-pages branch to host your visualizations, and 2) teach you how to host your web-based visualizations on a web-server, which opens up a world of possibilities.
-
-You may write everything from scratch, or start with demo programs from books or the web. 
-If you do start with code that you found on any project, you **must identify** the source of the code in your README and, most importantly, make non-trivial changes to the code to make it your own so you really learn what you're doing.
-For AI-generated code, please see the policy in the syllabus.
-
-For example, you could download one of the d3.js examples, read it through so you understand what it's doing, and then change the appearance of the graphical output to use different color schemes, different primitive shapes, different layouts of the primitives, and so on.
-
-Resources
+Overall Description
 ---
 
-If you need a JavaScript/HTML/CSS refresher, see [JavaScript Codeacademy](https://www.codecademy.com/en/tracks/javascript) or find one of your choosing on the web.
+For my version of A1, I chose to make a picture of a little triangle person (slightly resembling Bill Cipher from Gravity Falls) holding a blue sign that reads *"Hello World!"* as the assignment is named. I did this by incorporating the following D3 append tags in my SVG:
+- "rect": rectangle housing the text, along with both feet
+- "text": text reading *"Hello World!"*
+- "circle": circles for the eyeball and iris
+- "line": lines for the border of the triangle
+- "polygon": two trapezoids adjacent to the textbox
+- "path": both arms and legs, along with the triangles with cutouts to fit the eye
 
-If you need a Git/GitHub refreseher, some possible resources include [Getting Started with GitHub](https://help.github.com/categories/bootcamp/), the [GitHub Guides](https://guides.github.com/) (especially the ones on Hello World, and Understanding the GitHub Flow, and Forking Projects), and [CodeSchool's Try Git Course](https://www.codeschool.com/courses/try-git).
+Along with these functional features, I made sure to use a variety of colors, these being:
+- "gold": main triangles and arms
+- "lightblue": textbox rectangle
+- "navy": textbox trapezoids
+- "black": legs, feet, and iris
+- "white": eyeball
+- "lightgrey": page background
 
-Requirements
+
+Technical Achievements:
 ---
 
-1. Your project should contain at least four kinds of graphics primitives (circles, rectangles, lines, polygons) in different colors. 
-2. Your document should identify the sources of the code if you start with code that you found. 
-3. Your code should be forked from the GitHub repo and linked using GitHub pages. See the "GitHub Details" section below for detailed instructions on how to do this.
+To go beyond what the assignment was asking, I did a few things on the technical side to ease viewing. For example, when first creating my drawing the shapes were much too larger causing the user to have to scroll or zoom out. I fixed this by using SVG transformations to scale all parts of the SVG down by 55% (scale()) and moved the entire drawing to the center of the page (translate()). I also experimented with ways to make text more readable. I did this by adding attribute tags like "font-size", "font-weight", and "text-anchor" to my textbox.
 
-GitHub Details
+
+Design Achievements:
 ---
 
-- Fork the GitHub Repository for Assignment 1. You now have a copy associated with your username.
-- Make changes to index.html to fulfill the project requirements. 
-- Make sure your "main" branch matches your "gh-pages" branch. See the GitHub Guides referenced above if you need help on making branches match. Spend some time learning this if you're new!
-- Edit the README.md with a link to your gh-pages site "http://YourUsernameGoesHere.github.io/01-ghd3/index.html".
+On the design side of things, I chose to make a more cohesive drawing rather than just pasting shapes randomly on the screen. I also added a "<style>" tag to the top of my html file so that I could improve the viewer experience. This allowed me to make the page unscrollable, remove the scrollbars entirely, and set the background color to a neutral light grey. I also made my main SVG conform to the size of the users whole page so that nothing is fixed. I did this by using the window.innerWidth and window.innerHeight variables. Lastly, I experiments with making paths that bend and curve in interesting directions rather than straight paths. This can be seen in the legs of the triangle person.
 
-Submission Details
----
-- To submit, make a [Pull Request](https://help.github.com/articles/using-pull-requests/) on the original repository.
-- Note: name your pull request using the following scheme: 
-```
-a1-your Gh username-your first name-your lastname
 
-```
-
-Vis Details
+Links and Screenshot
 ---
 
-For this project you should use d3.js. Later projects will use other tools (e.g. Python libraries), but d3 is the industry standard for now.
-You can learn from examples on the [d3.js](http://d3js.org) site or start from scratch.
+Here is a working link to my gh-pages site:
+[https://peczepiel.github.io/a1-ghd3-peczepiel/](https://peczepiel.github.io/a1-ghd3-peczepiel/)
 
-See the [Using d3js](https://github.com/mbostock/d3/wiki#using) documentation for how to run your own local server.
+Some links I used to help me with the design process are:
+- [https://www.w3schools.com/graphics/svg_transformations.asp](https://www.w3schools.com/graphics/svg_transformations.asp) (information about SVG Transformations)
+- [https://d3-graph-gallery.com/graph/shape.html#mytext](https://d3-graph-gallery.com/graph/shape.html#mytext) (basic information about how to make SVG shapes using D3)
+- [https://jonathansoma.com/lede/storytelling/d3/text-elements/](https://jonathansoma.com/lede/storytelling/d3/text-elements/) (information about text styling in D3)
 
-Creative solutions are welcome! In the past I've seen recreations of paintings, interactives, and more.
-
-Please go beyond the minimum requirements of this project-- we've made it SUPER basic so you can explore, or fill in any gaps in your understanding of web coding.
-Experiment with other aspects of the [d3 API](https://github.com/mbostock/d3/wiki/API-Reference) and [d3 Tutorials](https://github.com/mbostock/d3/wiki/Tutorials). 
-Try making the elements interactive, for example, or animate them.
-
-Grading
----
-
-Grades are on a 120 point scale. 
-96 points will be graded for functionality: the program does what the assignment requests with an informative README. 
-
-We will use Google Chrome to view submissions. 
-Be sure to test your code there.
-
-Below are some, but not necessarily all, of the key points we will consider during grading:
-
-- Circles and Rectangles  
-- Lines  
-- Paths  
-- Different colors  
-- README Quality
-    - A description of what you have created. 1-2 screenshots are recommended for the README.  
-    - A working link to the hosted files (usually the gh-pages 'live' url)  
-    - Section for Technical and Design Achievements
-
-Technical Achievement Desription -- 12  
-Design Achievement Description -- 12
-
-Remember, it is up to *you* to define what constitutes a technical and design achievements.
-Be ambitious as these are designed to allow you to shape your learning.
-These are the only way to move from B to A territory.
-
+Here is a screenshot of the final product:
+![Final Screenshot](image.png)
