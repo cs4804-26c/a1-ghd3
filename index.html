@@ -1,13 +1,81 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hello D3</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      background: white;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
 
+<div id="container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
+  const width = 500;
+  const height = 600;
+
+  const svg = d3.select("#container")
+    .append("svg")
+    .attr("width", width)
+    .attr("height", height);
+
+  const centerX = width / 2;
+
+  // sizes
+  const circleR = 50;
+  const rectW = 140;
+  const rectH = 90;
+  const gap = 40;
+
+  // Make vertical positions
+  const circleY = 150;
+  const lineStartY = circleY + circleR;
+  const lineEndY = lineStartY + gap;
+  const rectY = lineEndY + gap;
+
+  // BACKGROUND TRIANGLE 
+  svg.append("polygon")
+    .attr("points", "250,100 50,550 450,550")
+    .attr("fill", "purple")
+    .attr("opacity", 0.3);   
+
+
+
+  // Circle
+  svg.append("circle")
+    .attr("cx", centerX)
+    .attr("cy", circleY)
+    .attr("r", circleR)
+    .attr("fill", "#73AD21");
+
+  // Line 
+  svg.append("line")
+    .attr("x1", centerX)
+    .attr("y1", lineStartY)
+    .attr("x2", centerX)
+    .attr("y2", lineEndY)
+    .attr("stroke", "black")
+    .attr("stroke-width", 6)
+    .attr("stroke-linecap", "round");
+
+//Rectangle 
+  svg.append("rect")
+    .attr("x", centerX - rectW / 2)
+    .attr("y", rectY)
+    .attr("width", rectW)
+    .attr("height", rectH)
+    .attr("fill", "blue")
+    .attr("rx", 12); 
 </script>
+
+</body>
+</html>
